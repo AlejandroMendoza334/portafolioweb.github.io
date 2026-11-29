@@ -113,8 +113,12 @@
         .live i{width:8px;height:8px;border-radius:50%;background:#34d27b;box-shadow:0 0 0 0 rgba(52,210,123,.7);animation:livep 1.8s infinite}
         @keyframes livep{70%{box-shadow:0 0 0 8px rgba(52,210,123,0)}100%{box-shadow:0 0 0 0 rgba(52,210,123,0)}}
         .card.client{position:relative}.card.client figure{box-shadow:0 0 0 2px #34d27b,0 18px 40px -22px rgba(29,122,69,.6)}
+        .wip{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:99px;background:rgba(14,23,18,.86);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(6px);box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
+        .wip i{width:8px;height:8px;border-radius:50%;background:#f5b742;box-shadow:0 0 0 0 rgba(245,183,66,.7);animation:wipp 1.8s infinite}
+        @keyframes wipp{70%{box-shadow:0 0 0 8px rgba(245,183,66,0)}100%{box-shadow:0 0 0 0 rgba(245,183,66,0)}}
+        .card.wip-card{position:relative}.card.wip-card figure{box-shadow:0 0 0 2px #f5b742,0 18px 40px -22px rgba(180,120,20,.45)}
         .kind{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:700;color:#1d7a45;background:#e7f7ec;border-radius:99px;padding:2px 9px}
-        @media(prefers-reduced-motion:reduce){.live i{animation:none}}
+        @media(prefers-reduced-motion:reduce){.live i,.wip i{animation:none}}
 </style>
 </head>
 
@@ -160,7 +164,7 @@
             </div>
             <div class="chips" id="chips"></div>
             <div class="grid" id="grid"></div>
-            <p class="note">Pizzería Mr. Pepe es un cliente real: su página está en línea en su propio dominio y ya recibe pedidos reales por WhatsApp. Las páginas marcadas como concepto son marcas de muestra, creadas para enseñar el estilo y las funciones. No son clientes reales; sus datos y precios son de ejemplo.</p>
+            <p class="note">Pizzería Mr. Pepe es un cliente real en línea con dominio propio y pedidos activos por WhatsApp, y Gigolo Venezuela VIP es un cliente real actualmente en desarrollo (Work in Progress). Las páginas marcadas como concepto son marcas de muestra, creadas para enseñar el estilo y las funciones. No son clientes reales; sus datos y precios son de ejemplo.</p>
         </div>
     </section>
 
@@ -229,6 +233,7 @@
                 { slug: "la-doradita",   name: "La Doradita",     type: "Empanadas",                url: "https://la-doradita-concept.vercel.app", concept: true }
             ]},
             { title: "Tiendas", items: [
+                { slug: "gigolo-vip",    name: "Gigolo Venezuela VIP", type: "Zapatería en C.C. San Ignacio, Caracas", url: "https://gigolo-theta.vercel.app", wip: true },
                 { slug: "tuerca",        name: "Tuerca",          type: "Ferretería, catálogo y cotización", url: "https://tuerca-ferreteria-concept.vercel.app", concept: true },
                 { slug: "percha",        name: "Percha",          type: "Ropa, perchero interactivo", url: "https://percha-concept.vercel.app", concept: true },
                 { slug: "nexora",        name: "Nexora",          type: "Videojuegos",              url: "https://nexora-one-rho.vercel.app" },
@@ -262,7 +267,7 @@
                 { slug: "puente-gestoria", name: "Puente",        type: "Gestoría de trámites",     url: "https://puente-gestoria-concept.vercel.app", concept: true }
             ]}
         ];
-        var FEATURED = ["mr-pepe", "tuerca", "filo", "alba", "vitra", "la-fetta", "percha", "carril", "casa-brisa", "tostao"];
+        var FEATURED = ["mr-pepe", "gigolo-vip", "tuerca", "filo", "alba", "vitra", "la-fetta", "percha", "carril", "casa-brisa", "tostao"];
 
         var all = [];
         GROUPS.forEach(function (g) { g.items.forEach(function (i) { all.push(i); }); });
@@ -271,9 +276,11 @@
         var grid = document.getElementById("grid");
 
         function card(i) {
-            return '<a class="card'+(i.client?' client':'')+'" data-umami-event="abrir-sitio" data-umami-event-sitio="' + i.name + '" href="' + i.url + '" target="_blank" rel="noopener">' +
-                '<figure>'+(i.client?'<span class="live"><i></i>En línea · cliente real</span>':'')+'<img src="assets/images/landings/' + i.slug + '.jpg" alt="Página de ' + i.name + '" loading="lazy"></figure>' +
-                '<div class="meta"><div><span class="name">' + i.name + '' + '</span><div class="type">' + i.type + (i.concept ? ' · concepto' : '') + ''  + '</div>'+''+'</div><span class="go">Abrir →</span></div></a>';
+            var badge = i.client ? '<span class="live"><i></i>En línea · cliente real</span>' : (i.wip ? '<span class="wip"><i></i>Work in Progress</span>' : '');
+            var cls = 'card' + (i.client ? ' client' : '') + (i.wip ? ' wip-card' : '');
+            return '<a class="' + cls + '" data-umami-event="abrir-sitio" data-umami-event-sitio="' + i.name + '" href="' + i.url + '" target="_blank" rel="noopener">' +
+                '<figure>' + badge + '<img src="assets/images/landings/' + i.slug + '.jpg" alt="Página de ' + i.name + '" loading="lazy"></figure>' +
+                '<div class="meta"><div><span class="name">' + i.name + '</span><div class="type">' + i.type + (i.concept ? ' · concepto' : '') + '</div></div><span class="go">Abrir →</span></div></a>';
         }
         function draw() {
             var list;
