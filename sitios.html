@@ -168,7 +168,7 @@
             </div>
             <div class="chips" id="chips"></div>
             <div class="grid" id="grid"></div>
-            <p class="note">Pizzería Mr. Pepe es un cliente real en línea con dominio propio y pedidos activos por WhatsApp, y Gigolo Venezuela VIP es un cliente real actualmente en desarrollo (Work in Progress). Las páginas marcadas como concepto son marcas de muestra, creadas para enseñar el estilo y las funciones. No son clientes reales; sus datos y precios son de ejemplo.</p>
+            <p class="note">Pizzería Mr. Pepe es un cliente real en línea con dominio propio y pedidos activos por WhatsApp, y Exclusivo Venezuela es un cliente real actualmente en desarrollo (Work in Progress). Las páginas marcadas como concepto son marcas de muestra, creadas para enseñar el estilo y las funciones. No son clientes reales; sus datos y precios son de ejemplo.</p>
         </div>
     </section>
 
@@ -221,6 +221,7 @@
         var GROUPS = [
             { title: "Restaurantes y cafés", items: [
                 { slug: "mr-pepe",      name: "Pizzería Mr. Pepe", type: "Pizzería · pedidos activos por WhatsApp", url: "https://pizzeriamrpepe.com", client: true },
+                { slug: "nori-roll",    name: "Nori & Roll",       type: "Sushi bar · armador de barco + club de tickets", url: "https://nori-roll-concept.vercel.app", concept: true },
                 { slug: "miel-y-miga",  name: "Miel & Miga",       type: "Pastelería de encargos + club de tickets", url: "https://miel-y-miga-concept.vercel.app", concept: true },
                 { slug: "mordisco",     name: "Mordisco",          type: "Hamburguesería, armado en 3D",            url: "https://mordisco-concept.vercel.app", concept: true },
                 { slug: "la-espiga",    name: "La Espiga",         type: "Panadería y repostería",                  url: "https://la-espiga-concept.vercel.app", concept: true },
@@ -230,11 +231,13 @@
                 { slug: "que-sancocho", name: "Fogón Criollo",     type: "Restaurante tradicional",                 url: "https://fogon-criollo-plum.vercel.app", concept: true }
             ]},
             { title: "Boutiques y tiendas", items: [
-                { slug: "gigolo-vip",   name: "Gigolo Venezuela VIP", type: "Zapatería y sneakers · C.C. San Ignacio", url: "https://gigolo-theta.vercel.app", wip: true },
-                { slug: "percha",       name: "Percha",               type: "Boutique de ropa, perchero interactivo",  url: "https://percha-concept.vercel.app", concept: true },
-                { slug: "marea",        name: "Marea",                type: "Boutique",                                url: "https://marea-boutique-concept.vercel.app", concept: true },
-                { slug: "bloque",       name: "Bloque.",              type: "Streetwear",                              url: "https://bloque-streetwear-concept.vercel.app", concept: true },
-                { slug: "pulso",        name: "Pulso.",               type: "Ropa deportiva",                          url: "https://pulso-performance-concept.vercel.app", concept: true }
+                { slug: "gigolo-vip",       name: "Exclusivo Venezuela", type: "Sneakers por marca · C.C. San Ignacio", url: "https://gigolo-theta.vercel.app", wip: true },
+                { slug: "santal",           name: "Santal Atelier",      type: "Perfumería · decants y tarifa mayorista", url: "https://santal-concept.vercel.app", concept: true },
+                { slug: "atelier-botanica", name: "Atelier Botánica",    type: "Floristería · personalizador y tarjeta en vivo", url: "https://atelier-botanica-concept.vercel.app", concept: true },
+                { slug: "percha",           name: "Percha",              type: "Boutique de ropa, perchero interactivo", url: "https://percha-concept.vercel.app", concept: true },
+                { slug: "marea",            name: "Marea",               type: "Boutique",                               url: "https://marea-boutique-concept.vercel.app", concept: true },
+                { slug: "bloque",           name: "Bloque.",             type: "Streetwear",                             url: "https://bloque-streetwear-concept.vercel.app", concept: true },
+                { slug: "pulso",            name: "Pulso.",              type: "Ropa deportiva",                         url: "https://pulso-performance-concept.vercel.app", concept: true }
             ]},
             { title: "Citas y clínicas", items: [
                 { slug: "vitra",         name: "Vitra Salud", type: "Centro médico, citas por especialista", url: "https://vitra-salud-concept.vercel.app", concept: true },
@@ -242,7 +245,7 @@
                 { slug: "alba",          name: "Alba",        type: "Spa, arma tu ritual",                   url: "https://alba-spa-concept.vercel.app", concept: true }
             ]}
         ];
-        var FEATURED = ["mr-pepe", "gigolo-vip", "miel-y-miga", "percha", "mordisco", "marea", "tostao", "bloque", "la-fetta"];
+        var FEATURED = ["mr-pepe", "gigolo-vip", "nori-roll", "santal", "atelier-botanica", "miel-y-miga", "percha", "mordisco", "tostao"];
 
         var all = [];
         GROUPS.forEach(function (g) { g.items.forEach(function (i) { all.push(i); }); });
