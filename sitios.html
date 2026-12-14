@@ -219,9 +219,15 @@
 
     <script>
         var GROUPS = [
+            { title: "Automotriz y repuestos", items: [
+                { slug: "torque-sur",   name: "Torque Sur",          type: "Repuestos y cauchos · buscador por carro + panel dueño", url: "https://torque-sur-repuestos.vercel.app", concept: true },
+                { slug: "carril",       name: "Carril",              type: "Carros seminuevos · inventario, comparador y cuotas", url: "https://carril-concept.vercel.app", concept: true },
+                { slug: "rodante",      name: "Rodante",             type: "Motos y bicicletas · cuotas, taller y panel dueño", url: "https://rodante-concept.vercel.app", concept: true }
+            ]},
             { title: "Restaurantes y cafés", items: [
                 { slug: "mr-pepe",      name: "Pizzería Mr. Pepe",   type: "Pizzería · pedidos activos por WhatsApp", url: "https://pizzeriamrpepe.com", client: true },
                 { slug: "papelon",      name: "Papelón Latin Grill", type: "Restaurante venezolano · Atlanta, EE. UU.", url: "https://papelon-latin-grill.vercel.app", client: true },
+                { slug: "fuego-sur",    name: "Fuego Sur",           type: "Smash burgers · menú app + panel dueño y comanda 80mm", url: "https://fuego-sur-sistema.vercel.app", concept: true },
                 { slug: "nori-roll",    name: "Nori & Roll",       type: "Sushi bar · armador de barco + club de tickets", url: "https://nori-roll-concept.vercel.app", concept: true },
                 { slug: "miel-y-miga",  name: "Miel & Miga",       type: "Pastelería de encargos + club de tickets", url: "https://miel-y-miga-concept.vercel.app", concept: true },
                 { slug: "mordisco",     name: "Mordisco",          type: "Hamburguesería, armado en 3D",            url: "https://mordisco-concept.vercel.app", concept: true },
@@ -247,7 +253,7 @@
                 { slug: "alba",          name: "Alba",        type: "Spa, arma tu ritual",                   url: "https://alba-spa-concept.vercel.app", concept: true }
             ]}
         ];
-        var FEATURED = ["mr-pepe", "papelon", "gigolo-vip", "solare", "nori-roll", "santal", "atelier-botanica", "miel-y-miga", "percha", "mordisco", "tostao"];
+        var FEATURED = ["mr-pepe", "papelon", "torque-sur", "fuego-sur", "carril", "rodante", "gigolo-vip", "solare", "nori-roll", "santal", "atelier-botanica", "miel-y-miga"];
 
         var all = [];
         GROUPS.forEach(function (g) { g.items.forEach(function (i) { all.push(i); }); });
