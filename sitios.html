@@ -123,6 +123,31 @@
         }
         .tag-live { color: #1f5c46; background: #e8f0e6; border: 1px solid #c3d6c1; }
         .tag-wip { color: #7a5226; background: #f3eadc; border: 1px solid #dfd0b8; }
+
+        /* ---------- Sección Videos 30s ---------- */
+        .videos-sec { border-bottom: 1px solid var(--line); }
+        .vgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+        @media (max-width: 1024px) { .vgrid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 580px) { .vgrid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+        .vcard { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+        .vthumb { position: relative; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #151412; box-shadow: 0 12px 28px -14px rgba(21, 22, 19, .45), 0 0 0 1px rgba(21, 22, 19, .14); }
+        .vthumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+        .vcard:hover .vthumb img { transform: scale(1.04); }
+        .vplay { position: absolute; right: 10px; bottom: 10px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 253, 248, .94); color: var(--ink); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); transition: transform .2s; }
+        .vcard:hover .vplay { transform: scale(1.08); }
+        .vdur { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(15, 15, 13, .82); color: #fff; font-size: .72rem; font-weight: 700; }
+        .vtitle { font-weight: 800; font-size: .92rem; line-height: 1.25; }
+        .vsub { color: var(--muted); font-size: .79rem; line-height: 1.3; }
+        .vmodal { position: fixed; inset: 0; z-index: 90; background: rgba(12, 13, 11, .86); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .vmodal[hidden] { display: none; }
+        .vmodal__box { position: relative; width: min(410px, 100%); max-height: 92vh; background: #141412; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); display: flex; flex-direction: column; }
+        .vmodal__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: #f6f3ec; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+        .vmodal__top strong { font-size: .92rem; }
+        .vmodal__close { width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+        .vmodal__video { width: 100%; max-height: 70vh; background: #000; display: block; }
+        .vmodal__foot { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #181815; }
+        .vmodal__foot a { font-size: .84rem; font-weight: 700; color: #fff; background: var(--accent); padding: 9px 15px; border-radius: 999px; }
+        .vmodal__foot span { font-size: .78rem; color: #b7b5ac; }
 </style>
 </head>
 
@@ -130,7 +155,7 @@
     <nav class="top">
         <div class="wrap">
             <a class="brand" href="#top">Alejandro Mendoza</a>
-            <div class="links"><a href="#muestras">Muestras</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a></div>
+            <div class="links"><a href="#videos">Videos</a><a href="#muestras">Muestras</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a></div>
             <a class="btn pri" data-umami-event="whatsapp" data-umami-event-ubicacion="arriba" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir</a>
         </div>
     </nav>
@@ -157,6 +182,30 @@
             <div><b>Catálogos digitales</b>Tallas, variantes, existencias y precios.</div>
             <div><b>Fidelización por tickets</b>Sus clientes acumulan compras y vuelven a pedir.</div>
             <div><b>En su moneda local</b>Precios en USD, pesos, euros o bolívares.</div>
+        </div>
+    </div>
+
+    <section class="videos-sec" id="videos">
+        <div class="wrap">
+            <div class="head">
+                <div><div class="eyebrow">Recorrido en 30 segundos</div><h2>Véalo <em>en acción.</em></h2></div>
+                <p class="lead" style="max-width:420px">Videos cortos pensados para celular: cómo compra su cliente, paga directo a sus cuentas y el pedido entra listo a su WhatsApp.</p>
+            </div>
+            <div class="vgrid" id="videoGrid"></div>
+        </div>
+    </section>
+
+    <div class="vmodal" id="videoModal" hidden role="dialog" aria-modal="true" aria-labelledby="vmodalTitle">
+        <div class="vmodal__box">
+            <div class="vmodal__top">
+                <strong id="vmodalTitle">Demostración</strong>
+                <button type="button" class="vmodal__close" id="vmodalClose" aria-label="Cerrar video">✕</button>
+            </div>
+            <video class="vmodal__video" id="vmodalPlayer" controls playsinline preload="none"></video>
+            <div class="vmodal__foot">
+                <span>Sistema propio · 0% comisiones</span>
+                <a id="vmodalDemoLink" href="#" target="_blank" rel="noopener">Probar demo en vivo →</a>
+            </div>
         </div>
     </div>
 
@@ -288,6 +337,49 @@
             if (b) { current = b.textContent; draw(); }
         });
         draw();
+
+        var VIDEOS = [
+            { file: "01-hamburguesas-parrillas", title: "Hamburguesas & Parrillas", sub: "Tasa USD/Bs., upsell y comanda 80mm", dur: "0:31", demo: "https://fuego-sur-sistema.vercel.app" },
+            { file: "02-pizzerias", title: "Pizzerías Artesanales", sub: "Armador mitad y mitad + extras", dur: "0:27", demo: "https://la-pietra-concept.vercel.app" },
+            { file: "03-comida-venezolana", title: "Comida Venezolana", sub: "Arma tu arepa + Pago Móvil y ref.", dur: "0:26", demo: "https://el-budare-concept-woad.vercel.app" },
+            { file: "04-sushi", title: "Sushi & Cocina Asiática", sub: "Armador de barcos + club de sellos", dur: "0:24", demo: "https://nori-roll-concept.vercel.app" },
+            { file: "05-ropa-boutiques", title: "Ropa & Streetwear", sub: "Stock por talla + MRW, Zoom y Tealca", dur: "0:30", demo: "https://perchero-catalogo-demo.vercel.app" },
+            { file: "06-florerias", title: "Florerías & Regalos", sub: "Ramo, dedicatoria en vivo y entrega", dur: "0:27", demo: "https://atelier-botanica-concept.vercel.app" }
+        ];
+        var vgrid = document.getElementById("videoGrid");
+        var vmodal = document.getElementById("videoModal");
+        var vplayer = document.getElementById("vmodalPlayer");
+        var vtitle = document.getElementById("vmodalTitle");
+        var vlink = document.getElementById("vmodalDemoLink");
+
+        vgrid.innerHTML = VIDEOS.map(function (v, idx) {
+            return '<button type="button" class="vcard" data-vidx="' + idx + '" data-umami-event="ver-video" data-umami-event-rubro="' + v.title + '">' +
+                '<div class="vthumb"><img src="assets/videos/' + v.file + '.jpg" alt="Video ' + v.title + '" loading="lazy">' +
+                '<span class="vdur">' + v.dur + '</span>' +
+                '<span class="vplay" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>' +
+                '<div><div class="vtitle">' + v.title + '</div><div class="vsub">' + v.sub + '</div></div></button>';
+        }).join("");
+
+        function closeVideoModal() {
+            vplayer.pause();
+            vplayer.removeAttribute("src");
+            vplayer.load();
+            vmodal.hidden = true;
+        }
+        vgrid.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-vidx]");
+            if (!btn) return;
+            var v = VIDEOS[parseInt(btn.dataset.vidx, 10)];
+            vtitle.textContent = v.title;
+            vlink.href = v.demo;
+            vplayer.poster = "assets/videos/" + v.file + ".jpg";
+            vplayer.src = "assets/videos/" + v.file + ".mp4";
+            vmodal.hidden = false;
+            vplayer.play().catch(function () {});
+        });
+        document.getElementById("vmodalClose").addEventListener("click", closeVideoModal);
+        vmodal.addEventListener("click", function (e) { if (e.target === vmodal) closeVideoModal(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vmodal.hidden) closeVideoModal(); });
     </script>
 </body>
 
