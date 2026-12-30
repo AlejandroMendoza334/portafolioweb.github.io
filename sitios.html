@@ -376,10 +376,69 @@
             vplayer.src = "assets/videos/" + v.file + ".mp4";
             vmodal.hidden = false;
             vplayer.play().catch(function () {});
+            if (window.__trackPartnerRef) window.__trackPartnerRef("video_play", v.file);
         });
         document.getElementById("vmodalClose").addEventListener("click", closeVideoModal);
         vmodal.addEventListener("click", function (e) { if (e.target === vmodal) closeVideoModal(); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vmodal.hidden) closeVideoModal(); });
+
+        /* Rastreo de referidos (?ref=usuario) conectado al Portal CRM en Supabase */
+        (function () {
+            var REF_API = "https://portal-comercial-am.vercel.app/api/ref";
+            var KEY = "am_partner_ref_v1";
+            var params = new URLSearchParams(window.location.search);
+            var urlRef = (params.get("ref") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+            var activeRef = urlRef;
+
+            try {
+                if (urlRef) {
+                    localStorage.setItem(KEY, JSON.stringify({ ref: urlRef, exp: Date.now() + 30 * 86400000 }));
+                } else {
+                    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+                    if (saved && saved.ref && saved.exp > Date.now()) activeRef = saved.ref;
+                }
+            } catch (err) {}
+
+            if (!activeRef) return;
+
+            function sendRef(evt, target) {
+                try {
+                    fetch(REF_API, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ ref: activeRef, event: evt, target: target || "" }),
+                        keepalive: true
+                    }).catch(function () {});
+                } catch (err) {}
+            }
+            window.__trackPartnerRef = sendRef;
+
+            sendRef("pageview", "sitios.html");
+
+            /* Inyectar [Ref: USUARIO] en todos los enlaces de WhatsApp del portafolio */
+            var tag = " [Ref: " + activeRef.toUpperCase() + "]";
+            document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+                try {
+                    var u = new URL(a.href);
+                    var txt = u.searchParams.get("text") || "Hola Alejandro, vi tu portafolio de sistemas de pedidos.";
+                    if (txt.indexOf("[Ref:") === -1) {
+                        u.searchParams.set("text", txt + tag);
+                        a.href = u.toString();
+                    }
+                } catch (err) {}
+            });
+
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest("a[href]");
+                if (!a) return;
+                var href = a.href || "";
+                if (href.indexOf("wa.me/") !== -1) {
+                    sendRef("whatsapp_click", "wa_cta");
+                } else if (href.indexOf(".vercel.app") !== -1) {
+                    sendRef("demo_click", href.replace(/^https?:\/\//, "").split("/")[0]);
+                }
+            });
+        })();
     </script>
 </body>
 
