@@ -4,308 +4,1603 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alejandro Mendoza · Menús y catálogos digitales</title>
-    <meta name="description" content="Menús digitales para restaurantes y catálogos digitales para tiendas y boutiques: pedidos ordenados directo a WhatsApp, sin comisiones de apps.">
-    <meta property="og:title" content="Alejandro Mendoza · Menús y catálogos digitales">
-    <meta property="og:description" content="Ejemplos reales de menús y catálogos digitales con pedidos directo a WhatsApp y fidelización de clientes.">
+    <title>Alejandro Mendoza · Sistemas de pedidos, menús y catálogos digitales</title>
+    <meta name="description" content="Menús digitales para restaurantes y catálogos digitales para tiendas, bodegones y clínicas: pedidos ordenados directo a WhatsApp, sin comisiones ni mensualidades.">
+    <meta property="og:title" content="Alejandro Mendoza · Menús y catálogos digitales a WhatsApp">
+    <meta property="og:description" content="Ejemplos reales de sistemas de pedidos, menús y catálogos digitales con modo dueño en vivo, fidelización por sellos y cero comisiones.">
     <meta property="og:image" content="https://alejandromendoza334.github.io/portafolioweb.github.io/assets/images/og-portafolio.jpg">
     <link rel="icon" href="icons8-portfolio-16.png">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="0d61eddb-f23f-4176-8b79-8ff731935142"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #f6f3ec; --paper: #fffdf8; --ink: #151613; --muted: #686a62; --line: #dcd8cd; --accent: #1f5c46; --accent-soft: #e2ecdf; --dark: #151a17; }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f5f2ea;
+            --paper: #fcfaf4;
+            --paper-2: #ece7db;
+            --ink: #161814;
+            --ink-2: #3c4039;
+            --muted: #62665d;
+            --line: rgba(22, 24, 20, .13);
+            --line-strong: rgba(22, 24, 20, .24);
+            --accent: #1c5842;
+            --accent-hover: #144332;
+            --accent-soft: #e0ede6;
+            --accent-tint: #b8dac6;
+            --forest-dark: #151c18;
+            --forest-panel: #1d2621;
+            --wa-head: #075e54;
+            --wa-bg: #efeae2;
+            --wa-bubble: #d9fdd3;
+            --wa-ink: #111b21;
+            --shadow-sm: 0 8px 20px -12px rgba(24, 22, 16, .22), 0 0 0 1px rgba(22, 24, 20, .08);
+            --shadow-md: 0 24px 52px -24px rgba(24, 22, 16, .34), 0 0 0 1px rgba(22, 24, 20, .09);
+            --shadow-lg: 0 36px 76px -28px rgba(20, 24, 18, .44), 0 0 0 1px rgba(22, 24, 20, .1);
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+            --z-nav: 30;
+            --z-sticky: 20;
+            --z-modal: 90;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        html, body { overflow-x: hidden; }
-        body { background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+        html, body { overflow-x: clip; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.58;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            position: relative;
+        }
+
+        /* Sutil textura editorial de papel */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+            opacity: .03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
         img { display: block; max-width: 100%; }
         a { color: inherit; text-decoration: none; }
-        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-        h1, h2, h3 { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -.015em; line-height: 1.02; }
-        h2 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); }
-        h1 em, h2 em { color: var(--accent); }
-        .eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-        .lead { color: var(--muted); font-size: 1.08rem; max-width: 560px; }
-        section { padding: 92px 0; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 15px 26px; font-weight: 700; transition: transform .2s, background .2s; }
-        .btn:hover { transform: translateY(-2px); }
-        .btn.pri { background: var(--ink); color: #fff; }
-        .btn.sec { border: 1px solid #a9a69b; }
-        nav.top { position: sticky; top: 0; z-index: 30; background: rgba(246, 243, 236, .9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-        nav.top .wrap { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-        .brand { font-family: "Instrument Serif"; font-size: 1.55rem; line-height: 1; white-space: nowrap; }
-        .links { display: flex; gap: 26px; font-size: .92rem; font-weight: 600; color: var(--muted); }
-        .links a:hover { color: var(--ink); }
-        nav .btn { padding: 10px 18px; font-size: .88rem; white-space: nowrap; }
-        @media (max-width: 800px) { .links { display: none; } }
-        .hero { padding: 76px 0 70px; }
-        .hero .wrap { display: grid; grid-template-columns: 1.02fr .98fr; gap: 54px; align-items: center; }
-        .hero .wrap > * { min-width: 0; }
-        .hero h1 { font-size: clamp(3.3rem, 7.2vw, 6.1rem); }
-        .hero .lead { margin: 22px 0 30px; }
+        button, input, select { font: inherit; color: inherit; }
+        button { background: none; border: 0; cursor: pointer; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 12px;
+            z-index: 200;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .88rem;
+        }
+        .skip-link:focus { left: 16px; }
+
+        .wrap { max-width: 1220px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 28px); }
+        .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+        .num { font-variant-numeric: tabular-nums; }
+
+        h1, h2, h3.serif {
+            font-family: "Instrument Serif", Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -.02em;
+            line-height: 1.02;
+            text-wrap: balance;
+        }
+        h2 { font-size: clamp(2.35rem, 4.8vw, 3.85rem); }
+        h1 em, h2 em { color: var(--accent); font-style: italic; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 18px;
+            height: 1.5px;
+            background: currentColor;
+            opacity: .75;
+        }
+        .lead {
+            color: var(--muted);
+            font-size: clamp(1rem, 1.25vw, 1.08rem);
+            max-width: 58ch;
+            text-wrap: pretty;
+        }
+        section { padding: clamp(64px, 7.5vw, 96px) 0; }
+
+        /* Botones táctiles (Emil Kowalski press feedback) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-size: .92rem;
+            font-weight: 700;
+            transition: transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 200ms var(--ease-out);
+            white-space: nowrap;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn.pri {
+            background: var(--ink);
+            color: var(--paper);
+            box-shadow: 0 10px 24px -14px rgba(22, 24, 20, .6);
+        }
+        .btn.accent {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 12px 24px -14px rgba(28, 88, 66, .55);
+        }
+        .btn.sec {
+            background: var(--paper);
+            border: 1px solid var(--line-strong);
+            color: var(--ink);
+        }
+        .btn.sm { min-height: 38px; padding: 8px 16px; font-size: .84rem; }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn.pri:hover { background: #262a23; transform: translateY(-1px); }
+            .btn.accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+            .btn.sec:hover { border-color: var(--ink); background: #fff; transform: translateY(-1px); }
+        }
+
+        /* Navegación */
+        nav.top {
+            position: sticky;
+            top: 0;
+            z-index: var(--z-nav);
+            background: rgba(245, 242, 234, .88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        nav.top .wrap {
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Instrument Serif", Georgia, serif;
+            font-size: 1.5rem;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .brand__dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .links {
+            display: flex;
+            gap: 26px;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .links a {
+            position: relative;
+            padding: 6px 0;
+            transition: color 180ms ease;
+        }
+        .links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1.5px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 220ms var(--ease-out);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .links a:hover { color: var(--ink); }
+            .links a:hover::after { transform: scaleX(1); }
+        }
+        @media (max-width: 840px) { .links { display: none; } }
+        @media (max-width: 480px) {
+            .brand { font-size: 1.3rem; gap: 8px; }
+            nav.top .btn.sm { padding: 8px 13px; font-size: .8rem; }
+        }
+
+        /* Hero con Simulador Interactivo de Pedido a WhatsApp */
+        .hero {
+            padding: clamp(44px, 6vw, 76px) 0 clamp(48px, 6vw, 72px);
+            position: relative;
+        }
+        .hero__grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+            gap: clamp(32px, 4.5vw, 60px);
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 5.8vw, 5.15rem);
+            margin-bottom: 20px;
+        }
+        .hero .lead { margin-bottom: 28px; }
         .btns { display: flex; gap: 10px; flex-wrap: wrap; }
-        .stage { position: relative; height: 510px; }
-        .win { position: absolute; border-radius: 12px; overflow: hidden; background: var(--paper); box-shadow: 0 30px 60px -28px rgba(21, 22, 19, .55), 0 0 0 1px rgba(21, 22, 19, .1); }
-        .win i { display: block; height: 24px; background: #ebe7dc; position: relative; }
-        .win i::before { content: ""; position: absolute; left: 10px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #bdb8aa; box-shadow: 13px 0 #bdb8aa, 26px 0 #bdb8aa; }
-        .w1 { width: 74%; left: 0; top: 0; }
-        .w2 { width: 66%; right: 0; top: 150px; z-index: 2; }
-        .w3 { width: 58%; left: 6%; bottom: 0; z-index: 3; }
-        @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .stage { height: 110vw; max-height: 560px; } section { padding: 68px 0; } }
-        .uses { border-block: 1px solid var(--line); }
-        .uses .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-        .uses div { padding: 26px 24px; border-left: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
-        .uses div:first-child { border-left: 0; padding-left: 0; }
-        .uses b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
-        @media (max-width: 800px) { .uses .wrap { grid-template-columns: 1fr 1fr; } .uses div { border-left: 0; padding: 18px 8px 18px 0; } }
-        .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
-        .chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0; position: sticky; top: 70px; z-index: 20; background: var(--bg); scrollbar-width: none; margin-bottom: 18px; }
+
+        .hero__stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 34px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            max-width: 520px;
+        }
+        .hero__stat strong {
+            display: block;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -.01em;
+        }
+        .hero__stat span {
+            display: block;
+            font-size: .8rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Simulador Interactivo WhatsApp */
+        .sim {
+            background: var(--paper);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .sim__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .sim__label {
+            font-size: .76rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .sim__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .sim__badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .sim__tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            background: var(--paper-2);
+            padding: 4px;
+            border-radius: 12px;
+        }
+        .sim__tab {
+            padding: 8px 6px;
+            border-radius: 9px;
+            font-size: .79rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-align: center;
+            transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out), box-shadow 180ms ease;
+        }
+        .sim__tab:active { transform: scale(0.97); }
+        .sim__tab.is-active {
+            background: var(--paper);
+            color: var(--ink);
+            box-shadow: 0 2px 8px rgba(22, 24, 20, .1);
+        }
+
+        .sim__items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .sim__item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            text-align: left;
+            transition: border-color 160ms ease, background-color 160ms ease, transform 140ms var(--ease-out);
+        }
+        .sim__item:active { transform: scale(0.98); }
+        .sim__item.is-selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .sim__item-name {
+            display: block;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+        .sim__item-price {
+            display: block;
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .sim__item-check {
+            flex: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1.5px solid var(--line-strong);
+            display: grid;
+            place-items: center;
+            font-size: .76rem;
+            font-weight: 800;
+            color: var(--muted);
+            background: var(--paper);
+            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+        }
+        .sim__item.is-selected .sim__item-check {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Mini WhatsApp Business auténtico */
+        .wa-preview {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(22, 24, 20, .12);
+        }
+        .wa-preview__head {
+            background: var(--wa-head);
+            color: #fff;
+            padding: 9px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .wa-preview__id {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+        .wa-preview__av {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .18);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: .76rem;
+            flex: none;
+        }
+        .wa-preview__title {
+            font-size: .82rem;
+            font-weight: 700;
+            display: block;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .wa-preview__sub {
+            font-size: .69rem;
+            opacity: .84;
+            display: block;
+        }
+        .wa-preview__tag {
+            font-size: .68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .16);
+            white-space: nowrap;
+        }
+        .wa-preview__body {
+            background: var(--wa-bg);
+            padding: 12px 14px;
+        }
+        .wa-bubble {
+            background: var(--wa-bubble);
+            color: var(--wa-ink);
+            border-radius: 10px 10px 2px 10px;
+            padding: 10px 12px;
+            font-size: .78rem;
+            line-height: 1.45;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .09);
+            white-space: pre-line;
+            transition: opacity 160ms ease;
+        }
+        .wa-bubble__time {
+            display: block;
+            text-align: right;
+            font-size: .68rem;
+            color: #54656f;
+            margin-top: 4px;
+        }
+
+        .sim__foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .sim__hint {
+            font-size: .78rem;
+            color: var(--muted);
+        }
+        .sim__open {
+            font-size: .83rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 180ms var(--ease-out);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .sim__open:hover { gap: 8px; }
+        }
+
+        @media (max-width: 960px) {
+            .hero__grid { grid-template-columns: 1fr; }
+            .hero__stats { max-width: none; }
+        }
+        @media (max-width: 480px) {
+            .sim__tabs { grid-template-columns: repeat(2, 1fr); }
+            .sim__items { grid-template-columns: 1fr; }
+            .hero__stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .hero__stat strong { font-size: .98rem; }
+        }
+
+        /* Banda de pilares */
+        .uses {
+            border-block: 1px solid var(--line);
+            background: var(--paper);
+        }
+        .uses .wrap {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .uses__item {
+            padding: 26px 22px;
+            border-left: 1px solid var(--line);
+            font-size: .88rem;
+            color: var(--muted);
+        }
+        .uses__item:first-child { border-left: 0; padding-left: 0; }
+        .uses__item b {
+            display: block;
+            color: var(--ink);
+            font-size: .97rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        @media (max-width: 820px) {
+            .uses .wrap { grid-template-columns: 1fr 1fr; }
+            .uses__item { border-left: 0; border-top: 1px solid var(--line); padding: 18px 10px 18px 0; }
+            .uses__item:nth-child(1), .uses__item:nth-child(2) { border-top: 0; }
+        }
+
+        /* Encabezados de sección */
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 34px;
+        }
+
+        /* Spotlight de Clientes Reales */
+        .clients-sec { border-bottom: 1px solid var(--line); }
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+        @media (max-width: 920px) { .clients-grid { grid-template-columns: 1fr; } }
+        .client-card {
+            background: var(--paper);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+        }
+        .client-card:active { transform: scale(0.99); }
+        @media (hover: hover) and (pointer: fine) {
+            .client-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+            .client-card:hover .client-card__img img { transform: scale(1.03); }
+        }
+        .client-card__img {
+            aspect-ratio: 900 / 604;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--paper-2);
+            border: 1px solid var(--line);
+            position: relative;
+        }
+        .client-card__img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 420ms var(--ease-out);
+        }
+        .client-card__live {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(252, 250, 244, .95);
+            color: var(--accent);
+            font-size: .72rem;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+        }
+        .client-card__live::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #16a34a;
+        }
+        .client-card__body {
+            padding: 16px 4px 4px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .client-card__loc {
+            font-size: .76rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+        .client-card__title {
+            font-family: "Instrument Serif", Georgia, serif;
+            font-size: 1.75rem;
+            line-height: 1.08;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .client-card__desc {
+            font-size: .88rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .client-card__foot {
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: .83rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+        .client-card__foot span:last-child { color: var(--accent); }
+
+        /* Videos 30s */
+        .videos-sec { border-bottom: 1px solid var(--line); }
+        .vgrid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 16px;
+        }
+        @media (max-width: 1060px) { .vgrid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 560px) { .vgrid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+        .vcard {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+            transition: transform 160ms var(--ease-out);
+        }
+        .vcard:active { transform: scale(0.98); }
+        .vthumb {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #181a17;
+            box-shadow: var(--shadow-sm);
+        }
+        .vthumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 420ms var(--ease-out);
+        }
+        .vplay {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(252, 250, 244, .95);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+            transition: transform 200ms var(--ease-out), background-color 180ms ease;
+        }
+        .vplay svg { margin-left: 2px; }
+        @media (hover: hover) and (pointer: fine) {
+            .vcard:hover .vthumb img { transform: scale(1.04); }
+            .vcard:hover .vplay { transform: scale(1.08); background: #fff; }
+        }
+        .vdur {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(15, 16, 14, .82);
+            color: #fff;
+            font-size: .72rem;
+            font-weight: 600;
+        }
+        .vtitle { font-weight: 800; font-size: .9rem; line-height: 1.25; }
+        .vsub { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+
+        /* Modal de video con entrada suave desde scale(0.95) */
+        .vmodal {
+            position: fixed;
+            inset: 0;
+            z-index: var(--z-modal);
+            background: rgba(14, 17, 14, .84);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 220ms var(--ease-out), visibility 220ms ease;
+        }
+        .vmodal.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .vmodal__box {
+            width: min(410px, 100%);
+            max-height: 92dvh;
+            background: #141714;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .14);
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.95) translateY(8px);
+            transition: transform 260ms var(--ease-out);
+            box-shadow: 0 32px 70px rgba(0, 0, 0, .55);
+        }
+        .vmodal.is-open .vmodal__box { transform: scale(1) translateY(0); }
+        .vmodal__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 16px;
+            color: #f6f3ec;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+        .vmodal__top strong { font-size: .92rem; }
+        .vmodal__close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            font-size: 1rem;
+            display: grid;
+            place-items: center;
+            transition: background-color 160ms ease, transform 140ms var(--ease-out);
+        }
+        .vmodal__close:active { transform: scale(0.94); }
+        @media (hover: hover) and (pointer: fine) {
+            .vmodal__close:hover { background: rgba(255, 255, 255, .22); }
+        }
+        .vmodal__video { width: 100%; max-height: 68dvh; background: #000; display: block; }
+        .vmodal__foot {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #181c19;
+        }
+        .vmodal__foot span { font-size: .78rem; color: #b7bdb6; }
+
+        /* Probador personalizado (?negocio=) */
+        .tester {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+            gap: 18px 26px;
+            align-items: center;
+        }
+        .tester__title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--ink);
+            margin-bottom: 3px;
+        }
+        .tester__sub { font-size: .85rem; color: var(--muted); }
+        .tester__form {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+        .tester__input, .tester__select {
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 11px;
+            border: 1px solid var(--line-strong);
+            background: var(--bg);
+            font-size: .88rem;
+            transition: border-color 160ms ease, background-color 160ms ease;
+        }
+        .tester__input { flex: 1 1 200px; min-width: 150px; }
+        .tester__select { flex: 0 0 auto; }
+        .tester__input:focus, .tester__select:focus {
+            border-color: var(--accent);
+            background: #fff;
+            outline: none;
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        @media (max-width: 1020px) {
+            .tester { grid-template-columns: 1fr; }
+            .tester__form { flex-wrap: wrap; }
+            .tester__select { flex: 1 1 160px; }
+        }
+
+        /* Filtros + Cuadrícula de muestras */
+        .chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 12px 0;
+            position: sticky;
+            top: 68px;
+            z-index: var(--z-sticky);
+            background: rgba(245, 242, 234, .94);
+            backdrop-filter: blur(10px);
+            scrollbar-width: none;
+            margin-bottom: 20px;
+        }
         .chips::-webkit-scrollbar { display: none; }
-        .chips button { flex: none; border: 1px solid #bcb9ad; border-radius: 999px; padding: 8px 16px; font-size: .88rem; font-weight: 700; transition: .2s; }
-        .chips button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 20px; }
-        @media (max-width: 950px) { .grid { grid-template-columns: 1fr 1fr; } }
+        .chips button {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--line-strong);
+            background: var(--paper);
+            border-radius: 999px;
+            padding: 8px 15px;
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--ink-2);
+            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out);
+        }
+        .chips button:active { transform: scale(0.96); }
+        .chips button .chip-count {
+            font-size: .74rem;
+            opacity: .68;
+        }
+        .chips button.on {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--paper);
+        }
+        .chips button.on .chip-count { opacity: .82; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px 22px;
+        }
+        @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
-        .card figure { aspect-ratio: 900 / 604; overflow: hidden; border-radius: 10px; background: #e7e3d8; box-shadow: 0 0 0 1px rgba(21, 22, 19, .1); }
-        .card img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-        .card:hover img { transform: scale(1.035); }
-        .meta { display: flex; justify-content: space-between; gap: 12px; padding-top: 13px; }
-        .name { font-weight: 800; }
-        .type { color: var(--muted); font-size: .86rem; }
-        .go { color: var(--accent); font-weight: 700; font-size: .86rem; white-space: nowrap; }
-        .note { color: var(--muted); font-size: .86rem; margin-top: 34px; max-width: 700px; }
-        .process { background: var(--dark); color: #eef1ec; }
-        .process h2 em { color: #a9d6b9; }
-        .process .eyebrow { color: #a9d6b9; }
-        .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 1px solid #3b433d; }
-        .steps div { padding: 24px 24px 0 0; }
-        .steps b { font-family: "Instrument Serif"; font-size: 2.4rem; font-weight: 400; color: #a9d6b9; line-height: 1; }
-        .steps h3 { font-family: Manrope; font-size: 1.05rem; font-weight: 800; letter-spacing: 0; margin: 14px 0 6px; line-height: 1.3; }
-        .steps p { color: #b6bdb5; font-size: .92rem; }
-        @media (max-width: 800px) { .steps { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
-        .about .wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 50px; }
-        .about p { color: var(--muted); font-size: 1.05rem; margin-bottom: 14px; }
-        details { border-top: 1px solid var(--line); padding: 18px 0; }
-        details:last-child { border-bottom: 1px solid var(--line); }
-        summary { font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: "+"; color: var(--accent); font-size: 1.35rem; line-height: 1; }
-        details[open] summary::after { content: "−"; }
-        details p { margin: 10px 0 0; font-size: .96rem; }
-        @media (max-width: 820px) { .about .wrap { grid-template-columns: 1fr; gap: 26px; } }
-        .cta { padding-top: 0; }
-        .box { background: var(--accent); color: #fff; border-radius: 22px; padding: clamp(36px, 7vw, 76px); display: flex; justify-content: space-between; align-items: center; gap: 34px; flex-wrap: wrap; }
-        .box h2 { max-width: 650px; }
-        .box h2 em { color: #cfe8d5; }
-        .box p { margin-top: 12px; color: #d9e8dd; }
-        .box .btn { background: #fff; color: var(--accent); }
-        .box .btn.mail { background: transparent; color: #fff; border: 1px solid #a8c9b4; }
-        .box .btns { flex-direction: column; }
-        footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: .86rem; }
-        footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        footer a { color: var(--ink); font-weight: 600; }
-        .card figure { position: relative; }
-        .name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            transition: transform 200ms var(--ease-out);
+        }
+        .card:active { transform: scale(0.99); }
+        .card figure {
+            position: relative;
+            aspect-ratio: 900 / 604;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--paper-2);
+            box-shadow: var(--shadow-sm);
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 460ms var(--ease-out);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .card:hover img { transform: scale(1.035); }
+            .card:hover .go { transform: translateX(2px); }
+        }
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-top: 13px;
+        }
+        .name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+        .name { font-weight: 800; font-size: .97rem; color: var(--ink); }
+        .type { color: var(--muted); font-size: .84rem; margin-top: 2px; line-height: 1.4; }
+        .go {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: .84rem;
+            white-space: nowrap;
+            padding-top: 2px;
+            transition: transform 180ms var(--ease-out);
+        }
         .tag {
             display: inline-flex;
             align-items: center;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: .71rem;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: .7rem;
             font-weight: 700;
-            letter-spacing: .01em;
             line-height: 1.35;
             white-space: nowrap;
         }
-        .tag-live { color: #1f5c46; background: #e8f0e6; border: 1px solid #c3d6c1; }
-        .tag-wip { color: #7a5226; background: #f3eadc; border: 1px solid #dfd0b8; }
+        .tag-live { color: var(--accent); background: var(--accent-soft); border: 1px solid #c1dacb; }
+        .tag-new { color: #7a4b16; background: #f5ead9; border: 1px solid #e2cda9; }
+        .note {
+            color: var(--muted);
+            font-size: .84rem;
+            margin-top: 34px;
+            max-width: 72ch;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
 
-        /* ---------- Sección Videos 30s ---------- */
-        .videos-sec { border-bottom: 1px solid var(--line); }
-        .vgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-        @media (max-width: 1024px) { .vgrid { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 580px) { .vgrid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-        .vcard { display: flex; flex-direction: column; gap: 10px; text-align: left; }
-        .vthumb { position: relative; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #151412; box-shadow: 0 12px 28px -14px rgba(21, 22, 19, .45), 0 0 0 1px rgba(21, 22, 19, .14); }
-        .vthumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-        .vcard:hover .vthumb img { transform: scale(1.04); }
-        .vplay { position: absolute; right: 10px; bottom: 10px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 253, 248, .94); color: var(--ink); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); transition: transform .2s; }
-        .vcard:hover .vplay { transform: scale(1.08); }
-        .vdur { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(15, 15, 13, .82); color: #fff; font-size: .72rem; font-weight: 700; }
-        .vtitle { font-weight: 800; font-size: .92rem; line-height: 1.25; }
-        .vsub { color: var(--muted); font-size: .79rem; line-height: 1.3; }
-        .vmodal { position: fixed; inset: 0; z-index: 90; background: rgba(12, 13, 11, .86); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .vmodal[hidden] { display: none; }
-        .vmodal__box { position: relative; width: min(410px, 100%); max-height: 92vh; background: #141412; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .14); display: flex; flex-direction: column; }
-        .vmodal__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: #f6f3ec; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-        .vmodal__top strong { font-size: .92rem; }
-        .vmodal__close { width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
-        .vmodal__video { width: 100%; max-height: 70vh; background: #000; display: block; }
-        .vmodal__foot { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #181815; }
-        .vmodal__foot a { font-size: .84rem; font-weight: 700; color: #fff; background: var(--accent); padding: 9px 15px; border-radius: 999px; }
-        .vmodal__foot span { font-size: .78rem; color: #b7b5ac; }
-</style>
+        /* Proceso — Banda oscura coherente en tono bosque profundo */
+        .process {
+            background: var(--forest-dark);
+            color: #eef1ec;
+        }
+        .process h2 em, .process .eyebrow { color: var(--accent-tint); }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 42px;
+            border-top: 1px solid rgba(255, 255, 255, .14);
+        }
+        .steps div { padding-top: 26px; }
+        .steps b {
+            font-family: "Instrument Serif", Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--accent-tint);
+            line-height: 1;
+        }
+        .steps h3 {
+            font-family: "Manrope", sans-serif;
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin: 14px 0 8px;
+            line-height: 1.3;
+            color: #fff;
+        }
+        .steps p { color: #b7c0b8; font-size: .9rem; line-height: 1.55; }
+        @media (max-width: 840px) { .steps { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+
+        /* Acerca + Preguntas frecuentes */
+        .about .wrap {
+            display: grid;
+            grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+            gap: clamp(28px, 5vw, 56px);
+            align-items: start;
+        }
+        .about__copy p {
+            color: var(--muted);
+            font-size: 1.02rem;
+            margin-top: 16px;
+            max-width: 44ch;
+        }
+        .about__pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+        .about__pill {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--ink-2);
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        details {
+            border-top: 1px solid var(--line);
+            padding: 18px 0;
+        }
+        details:last-child { border-bottom: 1px solid var(--line); }
+        summary {
+            font-weight: 800;
+            font-size: .98rem;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: "+";
+            color: var(--accent);
+            font-size: 1.35rem;
+            font-weight: 500;
+            line-height: 1;
+            flex: none;
+        }
+        details[open] summary::after { content: "−"; }
+        details p {
+            margin: 10px 0 0;
+            font-size: .94rem;
+            color: var(--muted);
+            max-width: 62ch;
+        }
+        @media (max-width: 840px) { .about .wrap { grid-template-columns: 1fr; } }
+
+        /* CTA final */
+        .cta { padding-top: 0; }
+        .box {
+            background: var(--accent);
+            color: #fff;
+            border-radius: 24px;
+            padding: clamp(32px, 6vw, 68px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            box-shadow: 0 28px 60px -28px rgba(20, 67, 50, .55);
+        }
+        .box h2 { max-width: 620px; }
+        .box h2 em { color: #d3ebdc; }
+        .box p { margin-top: 12px; color: #dbece1; max-width: 50ch; font-size: .98rem; }
+        .box .btn.white { background: #fff; color: var(--accent); }
+        .box .btn.mail { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .42); }
+        .box .btns { flex-direction: column; min-width: 225px; }
+        @media (hover: hover) and (pointer: fine) {
+            .box .btn.white:hover { background: var(--paper); transform: translateY(-1px); }
+            .box .btn.mail:hover { border-color: #fff; background: rgba(255, 255, 255, .08); transform: translateY(-1px); }
+        }
+        @media (max-width: 560px) { .box .btns { width: 100%; } .box .btn { width: 100%; } }
+
+        /* Pie de página */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 26px 0;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        footer a { color: var(--ink); font-weight: 700; }
+        @media (hover: hover) and (pointer: fine) {
+            footer a:hover { color: var(--accent); }
+        }
+
+        /* Accesibilidad: movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <nav class="top">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <nav class="top" aria-label="Navegación principal">
         <div class="wrap">
-            <a class="brand" href="#top">Alejandro Mendoza</a>
-            <div class="links"><a href="#videos">Videos</a><a href="#muestras">Muestras</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a></div>
-            <a class="btn pri" data-umami-event="whatsapp" data-umami-event-ubicacion="arriba" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir</a>
+            <a class="brand" href="#top"><span class="brand__dot" aria-hidden="true"></span>Alejandro Mendoza</a>
+            <div class="links">
+                <a href="#clientes">Clientes reales</a>
+                <a href="#videos">Videos</a>
+                <a href="#muestras">Muestras</a>
+                <a href="#proceso">Proceso</a>
+                <a href="#preguntas">Preguntas</a>
+            </div>
+            <a class="btn pri sm" data-umami-event="whatsapp" data-umami-event-ubicacion="arriba" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir por WhatsApp</a>
         </div>
     </nav>
 
-    <header class="hero" id="top">
-        <div class="wrap">
-            <div>
-                <div class="eyebrow">Menús y catálogos digitales · Pedidos a WhatsApp</div>
-                <h1>Su menú o catálogo, <em>listo para recibir pedidos</em> por WhatsApp.</h1>
-                <p class="lead">Sus clientes ven fotos, precios y tallas desde el celular, arman su pedido en segundos y se lo envían ordenado a su WhatsApp. Sin comisiones de apps.</p>
-                <div class="btns"><a class="btn pri" href="#muestras">Ver muestras</a><a class="btn sec" href="#proceso">Cómo funciona</a></div>
+    <main id="contenido">
+        <header class="hero" id="top">
+            <div class="wrap hero__grid">
+                <div>
+                    <div class="eyebrow">Menús digitales · Catálogos a WhatsApp</div>
+                    <h1>Su menú o catálogo, <em>listo para pedir</em> por WhatsApp.</h1>
+                    <p class="lead">Sus clientes ven fotos, precios en su moneda y disponibilidad desde el celular, arman su orden en segundos y le llega sumada directo a su WhatsApp. Sin comisiones ni mensualidades.</p>
+                    <div class="btns">
+                        <a class="btn pri" href="#muestras">Ver muestras por rubro</a>
+                        <a class="btn sec" href="#clientes">Ver clientes reales</a>
+                    </div>
+                    <div class="hero__stats">
+                        <div class="hero__stat">
+                            <strong class="num">2–5 días</strong>
+                            <span>Entrega funcionando</span>
+                        </div>
+                        <div class="hero__stat">
+                            <strong class="num">0%</strong>
+                            <span>Comisiones por pedido</span>
+                        </div>
+                        <div class="hero__stat">
+                            <strong class="num">1.er año .com</strong>
+                            <span>Dominio propio incluido</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulador interactivo en vivo -->
+                <div class="sim" aria-label="Simulador interactivo de pedido a WhatsApp">
+                    <div class="sim__top">
+                        <span class="sim__label">Pruébalo aquí en 5 segundos</span>
+                        <span class="sim__badge">Pedido directo a WhatsApp</span>
+                    </div>
+                    <div class="sim__tabs" id="simTabs" role="tablist" aria-label="Elegir rubro de ejemplo"></div>
+                    <div class="sim__items" id="simItems"></div>
+                    <div class="wa-preview">
+                        <div class="wa-preview__head">
+                            <div class="wa-preview__id">
+                                <div class="wa-preview__av" id="simAv">BB</div>
+                                <div>
+                                    <span class="wa-preview__title" id="simBiz">Brasa &amp; Barrio</span>
+                                    <span class="wa-preview__sub">Cuenta de empresa · en línea</span>
+                                </div>
+                            </div>
+                            <span class="wa-preview__tag">Vista WhatsApp</span>
+                        </div>
+                        <div class="wa-preview__body">
+                            <div class="wa-bubble">
+                                <div id="simWaText"></div>
+                                <span class="wa-bubble__time" id="simWaTime">12:00 p. m. ✓✓</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sim__foot">
+                        <span class="sim__hint">Toca cualquier producto arriba para ver el total actualizarse.</span>
+                        <a class="sim__open" id="simDemoLink" href="https://brasa-barrio-sistema.vercel.app" target="_blank" rel="noopener">Abrir demo completa →</a>
+                    </div>
+                </div>
             </div>
-            <div class="stage" aria-hidden="true">
-                <div class="win w1"><i></i><img src="assets/images/landings/mr-pepe.jpg" alt=""></div>
-                <div class="win w2"><i></i><img src="assets/images/landings/gigolo-vip.jpg" alt=""></div>
-                <div class="win w3"><i></i><img src="assets/images/landings/mordisco.jpg" alt=""></div>
+        </header>
+
+        <div class="uses">
+            <div class="wrap">
+                <div class="uses__item"><b>Cero trabajo previo</b>Extraemos fotos y precios de su Instagram o lista actual para que no cargue nada.</div>
+                <div class="uses__item"><b>Modo dueño en vivo</b>Cambia precios, tasa del día o marca agotado en segundos desde el celular.</div>
+                <div class="uses__item"><b>Fidelización por sellos</b>Sus clientes acumulan pedidos y vuelven sin depender de pagar anuncios.</div>
+                <div class="uses__item"><b>En su moneda local</b>Precios claros en USD, bolívares a tasa BCV, pesos o euros según su país.</div>
             </div>
         </div>
-    </header>
 
-    <div class="uses">
-        <div class="wrap">
-            <div><b>Menús digitales</b>Fotos, categorías, extras y pedido armado.</div>
-            <div><b>Catálogos digitales</b>Tallas, variantes, existencias y precios.</div>
-            <div><b>Fidelización por tickets</b>Sus clientes acumulan compras y vuelven a pedir.</div>
-            <div><b>En su moneda local</b>Precios en USD, pesos, euros o bolívares.</div>
-        </div>
-    </div>
+        <section class="clients-sec" id="clientes">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <div class="eyebrow">En producción hoy</div>
+                        <h2>Clientes reales <em>recibiendo pedidos.</em></h2>
+                    </div>
+                    <p class="lead" style="max-width: 440px;">Negocios reales que ya usan su propio sistema con dominio propio en Venezuela y Estados Unidos.</p>
+                </div>
+                <div class="clients-grid">
+                    <a class="client-card" data-umami-event="abrir-sitio" data-umami-event-sitio="Pizzería Mr. Pepe" href="https://pizzeriamrpepe.com" target="_blank" rel="noopener">
+                        <div class="client-card__img">
+                            <img src="assets/images/landings/mr-pepe.jpg" alt="Sistema de pedidos de Pizzería Mr. Pepe">
+                            <span class="client-card__live">En producción</span>
+                        </div>
+                        <div class="client-card__body">
+                            <span class="client-card__loc">La Carlota, Caracas · pizzeriamrpepe.com</span>
+                            <h3 class="client-card__title">Pizzería Mr. Pepe</h3>
+                            <p class="client-card__desc">Menú digital con pizzas, pastas, delivery por zona y totales automáticos en dólares y bolívares directo a su WhatsApp.</p>
+                            <div class="client-card__foot">
+                                <span>Restaurante · Desde 1980</span>
+                                <span>Abrir sistema →</span>
+                            </div>
+                        </div>
+                    </a>
 
-    <section class="videos-sec" id="videos">
-        <div class="wrap">
-            <div class="head">
-                <div><div class="eyebrow">Recorrido en 30 segundos</div><h2>Véalo <em>en acción.</em></h2></div>
-                <p class="lead" style="max-width:420px">Videos cortos pensados para celular: cómo compra su cliente, paga directo a sus cuentas y el pedido entra listo a su WhatsApp.</p>
-            </div>
-            <div class="vgrid" id="videoGrid"></div>
-        </div>
-    </section>
+                    <a class="client-card" data-umami-event="abrir-sitio" data-umami-event-sitio="Papelón Latin Grill" href="https://papelon-latin-grill.vercel.app" target="_blank" rel="noopener">
+                        <div class="client-card__img">
+                            <img src="assets/images/landings/papelon.jpg" alt="Menú digital de Papelón Latin Grill en Atlanta">
+                            <span class="client-card__live">En producción</span>
+                        </div>
+                        <div class="client-card__body">
+                            <span class="client-card__loc">Morrow, Atlanta · EE. UU.</span>
+                            <h3 class="client-card__title">Papelón Latin Grill</h3>
+                            <p class="client-card__desc">Menú bilingüe (ES/EN) con buscador rápido, categorías completas de parrillas, arepas y cachapas listo para pick-up y delivery.</p>
+                            <div class="client-card__foot">
+                                <span>Restaurante venezolano</span>
+                                <span>Abrir sistema →</span>
+                            </div>
+                        </div>
+                    </a>
 
-    <div class="vmodal" id="videoModal" hidden role="dialog" aria-modal="true" aria-labelledby="vmodalTitle">
-        <div class="vmodal__box">
-            <div class="vmodal__top">
-                <strong id="vmodalTitle">Demostración</strong>
-                <button type="button" class="vmodal__close" id="vmodalClose" aria-label="Cerrar video">✕</button>
+                    <a class="client-card" data-umami-event="abrir-sitio" data-umami-event-sitio="Moda Caraqueña" href="https://modacaraquena.com" target="_blank" rel="noopener">
+                        <div class="client-card__img">
+                            <img src="assets/images/landings/gigolo-vip.jpg" alt="Catálogo digital de Moda Caraqueña">
+                            <span class="client-card__live">En producción</span>
+                        </div>
+                        <div class="client-card__body">
+                            <span class="client-card__loc">C.C. San Ignacio, Caracas · modacaraquena.com</span>
+                            <h3 class="client-card__title">Moda Caraqueña</h3>
+                            <p class="client-card__desc">Catálogo de sneakers por marca con fotos reales de tienda, filtro de tallas EU en stock y apartado inmediato por WhatsApp.</p>
+                            <div class="client-card__foot">
+                                <span>Tienda de calzado</span>
+                                <span>Abrir sistema →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
             </div>
-            <video class="vmodal__video" id="vmodalPlayer" controls playsinline preload="none"></video>
-            <div class="vmodal__foot">
-                <span>Sistema propio · 0% comisiones</span>
-                <a id="vmodalDemoLink" href="#" target="_blank" rel="noopener">Probar demo en vivo →</a>
-            </div>
-        </div>
-    </div>
+        </section>
 
-    <section id="muestras">
-        <div class="wrap">
-            <div class="head">
-                <div><div class="eyebrow">Muestras</div><h2>Abra una y <em>pruébela.</em></h2></div>
-                <p class="lead" style="max-width:400px">Están en línea y funcionan en el teléfono. La suya se hace con su marca, sus productos y sus precios.</p>
+        <section class="videos-sec" id="videos">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <div class="eyebrow">Recorrido en 30 segundos</div>
+                        <h2>Véalo <em>en acción.</em></h2>
+                    </div>
+                    <p class="lead" style="max-width: 430px;">Videos cortos grabados en formato celular: cómo elige su cliente, cómo se calcula el envío y cómo entra el pedido ordenado a su WhatsApp.</p>
+                </div>
+                <div class="vgrid" id="videoGrid"></div>
             </div>
-            <div class="chips" id="chips"></div>
-            <div class="grid" id="grid"></div>
-            <p class="note">Pizzería Mr. Pepe, Papelón Latin Grill (Atlanta, EE. UU.) y Moda Caraqueña (Caracas) son clientes reales en línea. Las páginas marcadas como concepto son marcas de muestra, creadas para enseñar el estilo y las funciones. No son clientes reales; sus datos y precios son de ejemplo.</p>
-        </div>
-    </section>
+        </section>
 
-    <section class="process" id="proceso">
-        <div class="wrap">
-            <div class="eyebrow">Proceso</div>
-            <h2>De su información a <em>una página publicada.</em></h2>
-            <div class="steps">
-                <div><b>1</b><h3>Hablamos</h3><p>Me cuenta qué vende y qué quiere resolver.</p></div>
-                <div><b>2</b><h3>Me pasa el material</h3><p>Logo, fotos, menú o catálogo, y su WhatsApp.</p></div>
-                <div><b>3</b><h3>La revisa</h3><p>Se la muestro y ajustamos lo que haga falta.</p></div>
-                <div><b>4</b><h3>La publicamos</h3><p>Con su dominio, lista para compartir en sus redes.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="about" id="preguntas">
-        <div class="wrap">
-            <div>
-                <div class="eyebrow">Con quién trabaja</div>
-                <h2>Trato directo, <em>sin intermediarios.</em></h2>
-                <p style="margin-top:18px">Soy Alejandro Mendoza. Trabajo de forma remota con restaurantes, pastelerías, boutiques y tiendas en Latinoamérica, España y EE. UU. Todo lo coordinamos directo por WhatsApp o correo, sin reuniones largas.</p>
-            </div>
-            <div>
-                <details open><summary>¿Tengo que dejar de vender por WhatsApp?</summary><p>No. El menú o catálogo digital ordena sus productos y precios para que sus clientes sigan cerrando con usted por WhatsApp, pero con el pedido ya armado y sumado.</p></details>
-                <details><summary>¿Yo puedo cambiar precios o productos?</summary><p>Puede pedirme las actualizaciones o, según el proyecto, incluimos un panel sencillo para que edite precios, fotos y disponibilidad usted mismo.</p></details>
-                <details><summary>¿En cuánto tiempo queda listo?</summary><p>Entre 2 y 5 días hábiles desde que recibo su logo, lista de productos con precios, fotos y número de WhatsApp.</p></details>
-                <details><summary>¿Cómo se paga?</summary><p>Normalmente, la mitad para empezar y la otra mitad cuando apruebe el resultado, antes de publicarlo. Acepto pagos internacionales y locales.</p></details>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta">
-        <div class="wrap">
-            <div class="box">
-                <div><h2>¿Vio algo que le serviría a <em>su negocio?</em></h2><p>Cuénteme qué vende y lo vemos por mensaje.</p></div>
-                <div class="btns">
-                    <a class="btn" data-umami-event="whatsapp" data-umami-event-ubicacion="abajo" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir por WhatsApp</a>
-                    <a class="btn mail" data-umami-event="correo" href="mailto:alejandromendoza6575757@gmail.com?subject=Men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir por correo</a>
+        <div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="vmodalTitle" aria-hidden="true">
+            <div class="vmodal__box">
+                <div class="vmodal__top">
+                    <strong id="vmodalTitle">Demostración</strong>
+                    <button type="button" class="vmodal__close" id="vmodalClose" aria-label="Cerrar video">✕</button>
+                </div>
+                <video class="vmodal__video" id="vmodalPlayer" controls playsinline preload="none"></video>
+                <div class="vmodal__foot">
+                    <span>Sistema propio · 0% comisiones</span>
+                    <a class="btn accent sm" id="vmodalDemoLink" href="#" target="_blank" rel="noopener">Probar demo en vivo →</a>
                 </div>
             </div>
         </div>
-    </section>
+
+        <section id="muestras">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <div class="eyebrow">Muestras por rubro</div>
+                        <h2>Abra una y <em>pruébela.</em></h2>
+                    </div>
+                    <p class="lead" style="max-width: 420px;">Todas funcionan directo en el teléfono. Adaptamos el diseño a su marca, sus productos, su moneda y su forma de entregar.</p>
+                </div>
+
+                <!-- Probador dinámico con el nombre del negocio del prospecto -->
+                <div class="tester">
+                    <div>
+                        <div class="tester__title">Vea cómo se vería con el nombre de su negocio</div>
+                        <p class="tester__sub">Escriba su nombre comercial y abra una muestra interactiva personalizada al instante.</p>
+                    </div>
+                    <form class="tester__form" id="brandTesterForm">
+                        <label class="skip-link" for="testerName">Nombre de tu negocio</label>
+                        <input id="testerName" class="tester__input" type="text" maxlength="42" placeholder="Ej. La Parrilla de Juan, Tienda Aura...">
+                        <label class="skip-link" for="testerNiche">Tipo de negocio</label>
+                        <select id="testerNiche" class="tester__select">
+                            <option value="https://brasa-barrio-sistema.vercel.app/">Comida / Restaurante</option>
+                            <option value="https://perchero-catalogo-demo.vercel.app/">Tienda / Boutique</option>
+                            <option value="https://vet-clinica-demo.vercel.app/">Clínica Veterinaria</option>
+                        </select>
+                        <button type="submit" class="btn accent sm">Probar con mi nombre →</button>
+                    </form>
+                </div>
+
+                <div class="chips" id="chips" role="tablist" aria-label="Filtrar muestras por rubro"></div>
+                <div class="grid" id="grid"></div>
+                <p class="note">Pizzería Mr. Pepe, Papelón Latin Grill (Atlanta, EE. UU.) y Moda Caraqueña (Caracas) son clientes reales en línea. Los sistemas marcados como concepto son muestras interactivas creadas para mostrar flujos, estilos y funciones en vivo; sus datos y precios son de referencia.</p>
+            </div>
+        </section>
+
+        <section class="process" id="proceso">
+            <div class="wrap">
+                <div class="eyebrow">Proceso simple</div>
+                <h2>De su Instagram o lista a <em>un sistema recibiendo pedidos.</em></h2>
+                <div class="steps">
+                    <div>
+                        <b>01</b>
+                        <h3>Hablamos por mensaje</h3>
+                        <p>Me cuenta qué vende y qué quiere ordenar. Todo lo coordinamos por WhatsApp o correo, sin reuniones largas.</p>
+                    </div>
+                    <div>
+                        <b>02</b>
+                        <h3>Nosotros cargamos todo</h3>
+                        <p>Sacamos sus fotos, precios y opciones directo de su Instagram o catálogo actual para ahorrarle todo el trabajo.</p>
+                    </div>
+                    <div>
+                        <b>03</b>
+                        <h3>Lo prueba en su celular</h3>
+                        <p>Le paso el enlace de prueba para que simule un pedido, revise textos y ajustemos cualquier detalle.</p>
+                    </div>
+                    <div>
+                        <b>04</b>
+                        <h3>Sale en vivo en 2–5 días</h3>
+                        <p>Publicado con su primer año de dominio .com incluido, listo para poner en su bio de Instagram y WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="preguntas">
+            <div class="wrap">
+                <div class="about__copy">
+                    <div class="eyebrow">Con quién trabaja</div>
+                    <h2>Trato directo, <em>sin intermediarios.</em></h2>
+                    <p>Soy Alejandro Mendoza. Desarrollo sistemas de pedidos, menús y catálogos digitales para restaurantes, bodegones, boutiques, clínicas y comercios en Latinoamérica, España y EE. UU.</p>
+                    <p>Todo queda documentado por WhatsApp o correo para avanzar rápido y sin llamadas innecesarias.</p>
+                    <div class="about__pills">
+                        <span class="about__pill">100% remoto</span>
+                        <span class="about__pill">Sin mensualidades</span>
+                        <span class="about__pill">Soporte directo</span>
+                    </div>
+                </div>
+                <div>
+                    <details open>
+                        <summary>¿Tengo que enviar todas las fotos y transcribir mis precios?</summary>
+                        <p>No. Si ya tiene fotos y precios en su Instagram, WhatsApp Business o una lista actual, yo mismo extraigo y organizo todo para que no pierda tiempo cargando nada.</p>
+                    </details>
+                    <details>
+                        <summary>¿Tengo que dejar de atender por WhatsApp?</summary>
+                        <p>Al contrario. Sus clientes siguen escribiéndole al mismo WhatsApp, pero en lugar de preguntar precio por precio, le mandan el pedido ya armado, con método de pago, delivery y total sumado.</p>
+                    </details>
+                    <details>
+                        <summary>¿Yo mismo puedo cambiar precios, tasa BCV o marcar agotados?</summary>
+                        <p>Sí. Incluimos un panel de Modo Dueño muy sencillo para que actualice precios, tasa del día, fotos o disponibilidad en segundos desde su teléfono.</p>
+                    </details>
+                    <details>
+                        <summary>¿En cuánto tiempo queda listo y qué pasa con el dominio?</summary>
+                        <p>Entre 2 y 5 días hábiles desde que confirmamos el material. Incluye el primer año de su dominio .com propio gratis; a partir del segundo año la renovación es de solo $20 al año, sin mensualidades.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cómo se paga?</summary>
+                        <p>Se divide en dos partes: 50% para arrancar y 50% al entregarle el sistema funcionando. Acepto Binance (USDT), Zelle, pagos internacionales y Pago Móvil en Venezuela.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="wrap">
+                <div class="box">
+                    <div>
+                        <h2>¿Vio un sistema que encaja con <em>su negocio?</em></h2>
+                        <p>Escríbame qué vende y le muestro el ejemplo ideal para su rubro por mensaje.</p>
+                    </div>
+                    <div class="btns">
+                        <a class="btn white" data-umami-event="whatsapp" data-umami-event-ubicacion="abajo" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir por WhatsApp</a>
+                        <a class="btn mail" data-umami-event="correo" href="mailto:alejandromendoza6575757@gmail.com?subject=Men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir por correo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <div class="wrap"><span>Alejandro Mendoza · +58 414-703.99.57</span><a href="index.html">Perfil técnico</a></div>
+        <div class="wrap">
+            <span>Alejandro Mendoza · Sistemas de pedidos y catálogos digitales · +58 414-703.99.57</span>
+            <a href="index.html">Ver perfil técnico →</a>
+        </div>
     </footer>
 
     <script>
+        /* ---------------- 1. Simulador Interactivo del Hero ---------------- */
+        var SIM_PRESETS = [
+            {
+                id: "comida",
+                label: "Comida",
+                av: "BB",
+                biz: "Brasa & Barrio",
+                demo: "https://brasa-barrio-sistema.vercel.app",
+                delivery: 2.00,
+                zone: "Delivery local",
+                currency: "USD",
+                items: [
+                    { name: "Doble Smash Clásica", price: 8.50, selected: true },
+                    { name: "Papas Cheddar & Bacon", price: 4.00, selected: true },
+                    { name: "Combo Parrilla x2", price: 16.00, selected: false },
+                    { name: "Limonada de Papelón", price: 2.50, selected: false }
+                ]
+            },
+            {
+                id: "bodegon",
+                label: "Bodegón BCV",
+                av: "CM",
+                biz: "Cocoa Market · Lechería",
+                demo: "https://cocoa-market-demo.vercel.app",
+                delivery: 2.00,
+                zone: "Lechería / El Morro",
+                currency: "BCV",
+                bcv: 950.65,
+                items: [
+                    { name: "Tide Líquido 5.02L", price: 22.50, selected: true },
+                    { name: "Café Folgers 1.23 kg", price: 18.00, selected: true },
+                    { name: "Mermelada St. Dalfour", price: 6.50, selected: false },
+                    { name: "Nutella 750 g", price: 9.80, selected: false }
+                ]
+            },
+            {
+                id: "boutique",
+                label: "Boutique",
+                av: "PS",
+                biz: "Perchero Studio",
+                demo: "https://perchero-catalogo-demo.vercel.app",
+                delivery: 0,
+                zone: "Envío nacional MRW",
+                currency: "USD",
+                items: [
+                    { name: "Camisa Lino Arena (Talla M)", price: 28.00, selected: true },
+                    { name: "Pantalón Pinzas Negro (32)", price: 36.00, selected: false },
+                    { name: "Set Oversize Algodón (S)", price: 32.00, selected: true },
+                    { name: "Bolso Tote Lona", price: 19.00, selected: false }
+                ]
+            },
+            {
+                id: "vet",
+                label: "Veterinaria",
+                av: "HV",
+                biz: "Clínica Huella Viva",
+                demo: "https://vet-clinica-demo.vercel.app",
+                delivery: 0,
+                zone: "Retiro o consulta en clínica",
+                currency: "USD",
+                items: [
+                    { name: "Consulta general + vacuna", price: 25.00, selected: true },
+                    { name: "Alimento perro adulto 3 kg", price: 22.00, selected: true },
+                    { name: "Baño y peluquería canina", price: 18.00, selected: false },
+                    { name: "Pipeta antipulgas", price: 11.50, selected: false }
+                ]
+            }
+        ];
+        var simActive = 0;
+
+        function fmtBs(usd, rate) {
+            return "Bs. " + (usd * rate).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function renderSim() {
+            var preset = SIM_PRESETS[simActive];
+            var tabsEl = document.getElementById("simTabs");
+            var itemsEl = document.getElementById("simItems");
+            var avEl = document.getElementById("simAv");
+            var bizEl = document.getElementById("simBiz");
+            var waTextEl = document.getElementById("simWaText");
+            var linkEl = document.getElementById("simDemoLink");
+
+            tabsEl.innerHTML = SIM_PRESETS.map(function (p, idx) {
+                return '<button type="button" role="tab" aria-selected="' + (idx === simActive ? "true" : "false") + '" class="sim__tab' + (idx === simActive ? " is-active" : "") + '" data-sidx="' + idx + '">' + p.label + '</button>';
+            }).join("");
+
+            itemsEl.innerHTML = preset.items.map(function (it, idx) {
+                var priceLabel = preset.currency === "BCV"
+                    ? "$" + it.price.toFixed(2) + " · " + fmtBs(it.price, preset.bcv)
+                    : "$" + it.price.toFixed(2);
+                return '<button type="button" class="sim__item' + (it.selected ? " is-selected" : "") + '" data-iidx="' + idx + '">' +
+                    '<span><span class="sim__item-name">' + it.name + '</span><span class="sim__item-price num">' + priceLabel + '</span></span>' +
+                    '<span class="sim__item-check" aria-hidden="true">' + (it.selected ? "✓" : "+") + '</span></button>';
+            }).join("");
+
+            avEl.textContent = preset.av;
+            bizEl.textContent = preset.biz;
+            linkEl.href = preset.demo;
+
+            var chosen = preset.items.filter(function (i) { return i.selected; });
+            var sub = chosen.reduce(function (acc, i) { return acc + i.price; }, 0);
+            var total = chosen.length ? sub + preset.delivery : 0;
+
+            var lines = ["Hola " + preset.biz + ", quiero confirmar este pedido:"];
+            if (!chosen.length) {
+                lines.push("• (Toca un producto arriba para agregarlo)");
+            } else {
+                chosen.forEach(function (c) {
+                    lines.push("• 1× " + c.name + " — $" + c.price.toFixed(2));
+                });
+                if (preset.delivery > 0) {
+                    lines.push("Entrega: " + preset.zone + " ($" + preset.delivery.toFixed(2) + ")");
+                } else {
+                    lines.push("Entrega: " + preset.zone);
+                }
+                if (preset.currency === "BCV") {
+                    lines.push("Total: $" + total.toFixed(2) + " (" + fmtBs(total, preset.bcv) + " a tasa BCV)");
+                } else {
+                    lines.push("Total: $" + total.toFixed(2));
+                }
+            }
+            waTextEl.textContent = lines.join("\n");
+        }
+
+        document.getElementById("simTabs").addEventListener("click", function (e) {
+            var b = e.target.closest("[data-sidx]");
+            if (!b) return;
+            simActive = parseInt(b.dataset.sidx, 10);
+            renderSim();
+        });
+        document.getElementById("simItems").addEventListener("click", function (e) {
+            var b = e.target.closest("[data-iidx]");
+            if (!b) return;
+            var it = SIM_PRESETS[simActive].items[parseInt(b.dataset.iidx, 10)];
+            it.selected = !it.selected;
+            renderSim();
+        });
+        (function setSimTime() {
+            var now = new Date();
+            var h = now.getHours();
+            var m = String(now.getMinutes()).padStart(2, "0");
+            var suf = h >= 12 ? "p. m." : "a. m.";
+            var h12 = h % 12 || 12;
+            document.getElementById("simWaTime").textContent = h12 + ":" + m + " " + suf + " ✓✓";
+        })();
+        renderSim();
+
+        /* ---------------- 2. Catálogo de Muestras por Rubro ---------------- */
         var GROUPS = [
-            { title: "Automotriz y repuestos", items: [
-                { slug: "torque-sur",     name: "Torque Sur",          type: "Repuestos y cauchos · buscador por carro + panel dueño", url: "https://torque-sur-repuestos.vercel.app", concept: true },
-                { slug: "rodada-cauchos", name: "Rodada",              type: "Cauchera y alineación · buscador de medida + combo x4 + turnos", url: "https://rodada-cauchos.vercel.app", concept: true },
-                { slug: "destello-lujos", name: "Destello",            type: "Lujos e iluminación LED · comparador 6000K + buscador por marca", url: "https://destello-lujos.vercel.app", concept: true },
-                { slug: "carril",         name: "Carril",              type: "Carros seminuevos · inventario, comparador y cuotas", url: "https://carril-concept.vercel.app", concept: true },
-                { slug: "rodante",        name: "Rodante",             type: "Motos y bicicletas · cuotas, taller y panel dueño", url: "https://rodante-concept.vercel.app", concept: true }
-            ]},
             { title: "Restaurantes y cafés", items: [
                 { slug: "mr-pepe",      name: "Pizzería Mr. Pepe",   type: "Pizzería · pedidos activos por WhatsApp", url: "https://pizzeriamrpepe.com", client: true },
                 { slug: "papelon",      name: "Papelón Latin Grill", type: "Restaurante venezolano · Atlanta, EE. UU.", url: "https://papelon-latin-grill.vercel.app", client: true },
-                { slug: "la-pietra",    name: "La Pietra",           type: "Pizzería tradicional · carta editorial + mitad y mitad a WhatsApp", url: "https://la-pietra-concept.vercel.app", concept: true },
-                { slug: "fuego-sur",    name: "Fuego Sur",           type: "Smash burgers · menú app + panel dueño y comanda 80mm", url: "https://fuego-sur-sistema.vercel.app", concept: true },
-                { slug: "nori-roll",    name: "Nori & Roll",       type: "Sushi bar · armador de barco + club de tickets", url: "https://nori-roll-concept.vercel.app", concept: true },
-                { slug: "miel-y-miga",  name: "Miel & Miga",       type: "Pastelería de encargos + club de tickets", url: "https://miel-y-miga-concept.vercel.app", concept: true },
-                { slug: "mordisco",     name: "Mordisco",          type: "Hamburguesería, armado en 3D",            url: "https://mordisco-concept.vercel.app", concept: true },
-                { slug: "la-espiga",    name: "La Espiga",         type: "Panadería y repostería",                  url: "https://la-espiga-concept.vercel.app", concept: true },
-                { slug: "tostao",       name: "Tostao",            type: "Café de especialidad",                    url: "https://tostao-concept.vercel.app", concept: true },
-                { slug: "la-fetta",     name: "La Fetta",          type: "Pizzería",                                url: "https://la-fetta-concept.vercel.app", concept: true },
-                { slug: "casa-vintage", name: "Casa Origen",       type: "Cocina de autor",                         url: "https://casa-origen-seven.vercel.app", concept: true },
-                { slug: "que-sancocho", name: "Fogón Criollo",     type: "Restaurante tradicional",                 url: "https://fogon-criollo-plum.vercel.app", concept: true }
+                { slug: "brasa-barrio", name: "Brasa & Barrio",      type: "Hamburguesería · personalizable + modo dueño y sellos", url: "https://brasa-barrio-sistema.vercel.app", concept: true, isNew: true },
+                { slug: "la-pietra",    name: "La Pietra",           type: "Pizzería tradicional · armador mitad y mitad a WhatsApp", url: "https://la-pietra-concept.vercel.app", concept: true },
+                { slug: "obrador-alba", name: "Obrador Alba",        type: "Panadería masa madre · encargos diarios y tortas", url: "https://obrador-alba-concept.vercel.app", concept: true, isNew: true },
+                { slug: "fuego-sur",    name: "Fuego Sur",           type: "Smash burgers · menú app + modo dueño y comanda 80mm", url: "https://fuego-sur-sistema.vercel.app", concept: true },
+                { slug: "el-budare",    name: "El Budare",           type: "Cachapería y arepera · armado de rellenos + Pago Móvil", url: "https://el-budare-concept-woad.vercel.app", concept: true },
+                { slug: "nori-roll",    name: "Nori & Roll",         type: "Sushi bar · armador de barco + club de sellos", url: "https://nori-roll-concept.vercel.app", concept: true },
+                { slug: "miel-y-miga",  name: "Miel & Miga",         type: "Pastelería de encargos + club de sellos", url: "https://miel-y-miga-concept.vercel.app", concept: true },
+                { slug: "mordisco",     name: "Mordisco",            type: "Hamburguesería con armado visual interactivo", url: "https://mordisco-concept.vercel.app", concept: true },
+                { slug: "la-espiga",    name: "La Espiga",           type: "Panadería y repostería artesanal", url: "https://la-espiga-concept.vercel.app", concept: true },
+                { slug: "tostao",       name: "Tostao",              type: "Café de especialidad y meriendas", url: "https://tostao-concept.vercel.app", concept: true },
+                { slug: "la-fetta",     name: "La Fetta",            type: "Pizzería clásica a la piedra", url: "https://la-fetta-concept.vercel.app", concept: true },
+                { slug: "casa-vintage", name: "Casa Origen",         type: "Cocina de autor y reservas", url: "https://casa-origen-seven.vercel.app", concept: true },
+                { slug: "que-sancocho", name: "Fogón Criollo",       type: "Restaurante de comida tradicional", url: "https://fogon-criollo-plum.vercel.app", concept: true }
+            ]},
+            { title: "Bodegones y markets", items: [
+                { slug: "cocoa-market", name: "Cocoa Market",        type: "Bodegón importado · precios USD y Bs. a tasa BCV en vivo", url: "https://cocoa-market-demo.vercel.app", concept: true, isNew: true }
             ]},
             { title: "Boutiques y tiendas", items: [
-                { slug: "gigolo-vip",       name: "Moda Caraqueña",      type: "Sneakers por marca · C.C. San Ignacio", url: "https://modacaraquena.com", client: true },
-                { slug: "solare",           name: "Solaré",              type: "Resort & beachwear · tallas, colores y bolsa", url: "https://solare-concept.vercel.app", concept: true },
-                { slug: "santal",           name: "Santal Atelier",      type: "Perfumería · decants y tarifa mayorista", url: "https://santal-concept.vercel.app", concept: true },
-                { slug: "atelier-botanica", name: "Atelier Botánica",    type: "Floristería · personalizador y tarjeta en vivo", url: "https://atelier-botanica-concept.vercel.app", concept: true },
-                { slug: "percha",           name: "Percha",              type: "Boutique de ropa, perchero interactivo", url: "https://percha-concept.vercel.app", concept: true },
-                { slug: "marea",            name: "Marea",               type: "Boutique",                               url: "https://marea-boutique-concept.vercel.app", concept: true },
-                { slug: "bloque",           name: "Bloque.",             type: "Streetwear",                             url: "https://bloque-streetwear-concept.vercel.app", concept: true },
-                { slug: "pulso",            name: "Pulso.",              type: "Ropa deportiva",                         url: "https://pulso-performance-concept.vercel.app", concept: true }
+                { slug: "gigolo-vip",       name: "Moda Caraqueña",   type: "Sneakers por marca · C.C. San Ignacio", url: "https://modacaraquena.com", client: true },
+                { slug: "perchero",         name: "Perchero Studio",  type: "Catálogo de ropa · tallas, colores y tarifa mayorista", url: "https://perchero-catalogo-demo.vercel.app", concept: true, isNew: true },
+                { slug: "solare",           name: "Solaré",           type: "Resort & beachwear · tallas, colores y bolsa", url: "https://solare-concept.vercel.app", concept: true },
+                { slug: "santal",           name: "Santal Atelier",   type: "Perfumería · decants y tarifa mayorista", url: "https://santal-concept.vercel.app", concept: true },
+                { slug: "atelier-botanica", name: "Atelier Botánica", type: "Floristería · personalizador y tarjeta en vivo", url: "https://atelier-botanica-concept.vercel.app", concept: true },
+                { slug: "percha",           name: "Percha",           type: "Boutique de ropa · perchero interactivo", url: "https://percha-concept.vercel.app", concept: true },
+                { slug: "marea",            name: "Marea",            type: "Boutique femenina y accesorios", url: "https://marea-boutique-concept.vercel.app", concept: true },
+                { slug: "bloque",           name: "Bloque.",          type: "Streetwear y lanzamientos", url: "https://bloque-streetwear-concept.vercel.app", concept: true },
+                { slug: "pulso",            name: "Pulso.",           type: "Ropa deportiva y performance", url: "https://pulso-performance-concept.vercel.app", concept: true }
             ]},
-            { title: "Citas y clínicas", items: [
-                { slug: "vitra",         name: "Vitra Salud", type: "Centro médico, citas por especialista", url: "https://vitra-salud-concept.vercel.app", concept: true },
-                { slug: "lumina-dental", name: "Lumina",      type: "Clínica dental",                        url: "https://lumina-dental-concept.vercel.app", concept: true },
-                { slug: "alba",          name: "Alba",        type: "Spa, arma tu ritual",                   url: "https://alba-spa-concept.vercel.app", concept: true }
+            { title: "Salud y mascotas", items: [
+                { slug: "vet-clinica",   name: "Huella Viva Vet",    type: "Clínica veterinaria · citas + pet shop con carrito a WhatsApp", url: "https://vet-clinica-demo.vercel.app", concept: true, isNew: true },
+                { slug: "vitra",         name: "Vitra Salud",        type: "Centro médico · agenda de citas por especialista", url: "https://vitra-salud-concept.vercel.app", concept: true },
+                { slug: "lumina-dental", name: "Lumina Dental",      type: "Clínica odontológica y valoraciones", url: "https://lumina-dental-concept.vercel.app", concept: true },
+                { slug: "alba",          name: "Alba Spa",           type: "Estética y spa · arma tu ritual y agenda", url: "https://alba-spa-concept.vercel.app", concept: true }
+            ]},
+            { title: "Automotriz y repuestos", items: [
+                { slug: "torque-sur",     name: "Torque Sur",        type: "Repuestos y cauchos · buscador por carro + modo dueño", url: "https://torque-sur-repuestos.vercel.app", concept: true },
+                { slug: "rodada-cauchos", name: "Rodada",            type: "Cauchera y alineación · buscador por medida + combo x4", url: "https://rodada-cauchos.vercel.app", concept: true },
+                { slug: "destello-lujos", name: "Destello",          type: "Lujos e iluminación LED · buscador por marca", url: "https://destello-lujos.vercel.app", concept: true },
+                { slug: "carril",         name: "Carril",            type: "Vehículos seminuevos · inventario, comparador y cuotas", url: "https://carril-concept.vercel.app", concept: true },
+                { slug: "rodante",        name: "Rodante",           type: "Motos y bicicletas · cuotas, taller y modo dueño", url: "https://rodante-concept.vercel.app", concept: true }
             ]}
         ];
-        var FEATURED = ["mr-pepe", "papelon", "gigolo-vip", "la-pietra", "torque-sur", "rodada-cauchos", "destello-lujos", "fuego-sur", "carril", "rodante", "solare", "nori-roll", "santal", "atelier-botanica", "miel-y-miga"];
+
+        var FEATURED = [
+            "cocoa-market", "brasa-barrio", "perchero", "vet-clinica",
+            "obrador-alba", "la-pietra", "fuego-sur", "nori-roll",
+            "atelier-botanica", "santal", "solare", "torque-sur",
+            "rodada-cauchos", "el-budare", "miel-y-miga"
+        ];
 
         var all = [];
         GROUPS.forEach(function (g) { g.items.forEach(function (i) { all.push(i); }); });
@@ -313,31 +1608,63 @@
         var chips = document.getElementById("chips");
         var grid = document.getElementById("grid");
 
-        function card(i) {
-            var tag = i.client ? '<span class="tag tag-live">Cliente real</span>' : (i.wip ? '<span class="tag tag-wip">Work in progress</span>' : '');
+        function card(i, idx) {
+            var tag = i.client
+                ? '<span class="tag tag-live">Cliente real</span>'
+                : (i.isNew ? '<span class="tag tag-new">Nuevo</span>' : '');
+            var loadAttr = idx < 6 ? 'eager' : 'lazy';
             return '<a class="card" data-umami-event="abrir-sitio" data-umami-event-sitio="' + i.name + '" href="' + i.url + '" target="_blank" rel="noopener">' +
-                '<figure><img src="assets/images/landings/' + i.slug + '.jpg" alt="Página de ' + i.name + '" loading="lazy"></figure>' +
+                '<figure><img src="assets/images/landings/' + i.slug + '.jpg" alt="Sistema digital de ' + i.name + '" width="900" height="604" loading="' + loadAttr + '" decoding="async"></figure>' +
                 '<div class="meta"><div><div class="name-row"><span class="name">' + i.name + '</span>' + tag + '</div><div class="type">' + i.type + (i.concept ? ' · concepto' : '') + '</div></div><span class="go">Abrir →</span></div></a>';
         }
+
+        function countFor(label) {
+            if (label === "Destacadas") return FEATURED.length;
+            if (label === "Todas") return all.length;
+            var grp = GROUPS.filter(function (g) { return g.title === label; })[0];
+            return grp ? grp.items.length : 0;
+        }
+
         function draw() {
             var list;
             if (current === "Destacadas") {
-                list = FEATURED.map(function (s) { return all.filter(function (i) { return i.slug === s; })[0]; });
+                list = FEATURED.map(function (s) { return all.filter(function (i) { return i.slug === s; })[0]; }).filter(Boolean);
             } else if (current === "Todas") {
                 list = all;
             } else {
                 list = GROUPS.filter(function (g) { return g.title === current; })[0].items;
             }
             grid.innerHTML = list.map(card).join("");
-            chips.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.textContent === current); });
+            chips.querySelectorAll("button").forEach(function (b) {
+                var active = b.dataset.cat === current;
+                b.classList.toggle("on", active);
+                b.setAttribute("aria-selected", active ? "true" : "false");
+            });
         }
-        chips.innerHTML = ["Destacadas"].concat(GROUPS.map(function (g) { return g.title; }), ["Todas"]).map(function (t) { return '<button type="button">' + t + '</button>'; }).join("");
+
+        var chipLabels = ["Destacadas"].concat(GROUPS.map(function (g) { return g.title; }), ["Todas"]);
+        chips.innerHTML = chipLabels.map(function (t) {
+            return '<button type="button" role="tab" data-cat="' + t + '">' + t + ' <span class="chip-count mono">' + countFor(t) + '</span></button>';
+        }).join("");
         chips.addEventListener("click", function (e) {
-            var b = e.target.closest("button");
-            if (b) { current = b.textContent; draw(); }
+            var b = e.target.closest("button[data-cat]");
+            if (b) { current = b.dataset.cat; draw(); }
         });
         draw();
 
+        /* Probador dinámico ?negocio= */
+        document.getElementById("brandTesterForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var raw = (document.getElementById("testerName").value || "").trim();
+            var base = document.getElementById("testerNiche").value;
+            var targetUrl = raw ? (base + "?negocio=" + encodeURIComponent(raw)) : base;
+            if (window.__trackPartnerRef) {
+                window.__trackPartnerRef("demo_click", base.replace(/^https?:\/\//, "").split("/")[0]);
+            }
+            window.open(targetUrl, "_blank", "noopener");
+        });
+
+        /* ---------------- 3. Videos 30s ---------------- */
         var VIDEOS = [
             { file: "01-hamburguesas-parrillas", title: "Hamburguesas & Parrillas", sub: "Moneda local, upsell y comanda 80mm", dur: "0:45", demo: "https://fuego-sur-sistema.vercel.app" },
             { file: "02-pizzerias", title: "Pizzerías Artesanales", sub: "Armador mitad y mitad + extras", dur: "0:38", demo: "https://la-pietra-concept.vercel.app" },
@@ -351,11 +1678,12 @@
         var vplayer = document.getElementById("vmodalPlayer");
         var vtitle = document.getElementById("vmodalTitle");
         var vlink = document.getElementById("vmodalDemoLink");
+        var lastTrigger = null;
 
         vgrid.innerHTML = VIDEOS.map(function (v, idx) {
             return '<button type="button" class="vcard" data-vidx="' + idx + '" data-umami-event="ver-video" data-umami-event-rubro="' + v.title + '">' +
-                '<div class="vthumb"><img src="assets/videos/' + v.file + '.jpg" alt="Video ' + v.title + '" loading="lazy">' +
-                '<span class="vdur">' + v.dur + '</span>' +
+                '<div class="vthumb"><img src="assets/videos/' + v.file + '.jpg" alt="Video de muestra ' + v.title + '" loading="lazy" decoding="async">' +
+                '<span class="vdur mono">' + v.dur + '</span>' +
                 '<span class="vplay" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>' +
                 '<div><div class="vtitle">' + v.title + '</div><div class="vsub">' + v.sub + '</div></div></button>';
         }).join("");
@@ -364,25 +1692,30 @@
             vplayer.pause();
             vplayer.removeAttribute("src");
             vplayer.load();
-            vmodal.hidden = true;
+            vmodal.classList.remove("is-open");
+            vmodal.setAttribute("aria-hidden", "true");
+            if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
         }
         vgrid.addEventListener("click", function (e) {
             var btn = e.target.closest("[data-vidx]");
             if (!btn) return;
+            lastTrigger = btn;
             var v = VIDEOS[parseInt(btn.dataset.vidx, 10)];
             vtitle.textContent = v.title;
             vlink.href = v.demo;
             vplayer.poster = "assets/videos/" + v.file + ".jpg";
             vplayer.src = "assets/videos/" + v.file + ".mp4";
-            vmodal.hidden = false;
+            vmodal.classList.add("is-open");
+            vmodal.setAttribute("aria-hidden", "false");
             vplayer.play().catch(function () {});
+            document.getElementById("vmodalClose").focus();
             if (window.__trackPartnerRef) window.__trackPartnerRef("video_play", v.file);
         });
         document.getElementById("vmodalClose").addEventListener("click", closeVideoModal);
         vmodal.addEventListener("click", function (e) { if (e.target === vmodal) closeVideoModal(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vmodal.hidden) closeVideoModal(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && vmodal.classList.contains("is-open")) closeVideoModal(); });
 
-        /* Rastreo de referidos (?ref=usuario) conectado al Portal CRM en Supabase */
+        /* ---------------- 4. Rastreo de referidos (?ref=usuario) ---------------- */
         (function () {
             var REF_API = "https://portal-comercial-am.vercel.app/api/ref";
             var KEY = "am_partner_ref_v1";
@@ -434,7 +1767,7 @@
                 var href = a.href || "";
                 if (href.indexOf("wa.me/") !== -1) {
                     sendRef("whatsapp_click", "wa_cta");
-                } else if (href.indexOf(".vercel.app") !== -1) {
+                } else if (href.indexOf(".vercel.app") !== -1 || href.indexOf("pizzeriamrpepe.com") !== -1 || href.indexOf("modacaraquena.com") !== -1) {
                     sendRef("demo_click", href.replace(/^https?:\/\//, "").split("/")[0]);
                 }
             });
