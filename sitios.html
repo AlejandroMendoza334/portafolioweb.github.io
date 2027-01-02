@@ -4,184 +4,302 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alejandro Mendoza, sistemas de pedidos y catálogos a WhatsApp</title>
+  <title>Alejandro Mendoza · Sistemas de pedidos, menús y catálogos a WhatsApp</title>
   <meta name="description" content="Menús digitales para restaurantes y catálogos digitales para tiendas, bodegones y clínicas con pedidos ordenados directo a WhatsApp, sin comisiones.">
-  <meta property="og:title" content="Alejandro Mendoza, menús y catálogos digitales a WhatsApp">
-  <meta property="og:description" content="Ejemplos reales de sistemas de pedidos, menús y catálogos digitales con modo dueño en vivo y cero comisiones.">
+  <meta property="og:title" content="Alejandro Mendoza · Menús y catálogos digitales a WhatsApp">
+  <meta property="og:description" content="Ejemplos reales de sistemas de pedidos, menús y catálogos digitales con modo dueño en vivo, fidelización por sellos y cero comisiones.">
   <meta property="og:image" content="https://alejandromendoza334.github.io/portafolioweb.github.io/assets/images/og-portafolio.jpg">
   <link rel="icon" href="icons8-portfolio-16.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="0d61eddb-f23f-4176-8b79-8ff731935142"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/sitios/sitios.css">
 </head>
 
 <body>
   <a class="visually-hidden skip-link" href="#contenido">Saltar al contenido</a>
 
-  <nav class="site-nav" aria-label="Navegación principal">
-    <div class="container site-nav__in">
+  <!-- Floating Detached Island Navbar -->
+  <div class="nav-wrap">
+    <nav class="island-nav" aria-label="Navegación principal">
       <a class="brand" href="#inicio">Alejandro Mendoza</a>
       <div class="nav-links">
-        <a href="#proceso">Proceso</a>
+        <a href="#como-funciona">Ventajas</a>
         <a href="#videos">Videos</a>
         <a href="#muestras">Muestras</a>
         <a href="#preguntas">Preguntas</a>
       </div>
-      <a class="btn btn--primary" data-umami-event="whatsapp" data-umami-event-ubicacion="arriba" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Escribir</a>
-    </div>
-  </nav>
+      <div class="nav-right">
+        <a class="btn btn--accent btn--sm" data-umami-event="whatsapp" data-umami-event-ubicacion="arriba" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">
+          <span>Escribir</span>
+          <span class="btn__ico" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+          </span>
+        </a>
+        <button type="button" class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#como-funciona">Ventajas</a>
+    <a href="#videos">Videos de 30s</a>
+    <a href="#muestras">Muestras por rubro</a>
+    <a href="#preguntas">Preguntas y contacto</a>
+  </div>
 
   <main id="contenido">
+    <!-- Hero -->
     <header class="hero" id="inicio">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <h1>Menús y catálogos a WhatsApp.</h1>
-          <p class="hero__lead">Sus clientes eligen desde el celular y envían el pedido listo.</p>
+      <div class="wrap hero__grid">
+        <div>
+          <span class="hero__kicker">Sistemas de pedidos y catálogos a WhatsApp</span>
+          <h1>Menús y catálogos listos para vender por WhatsApp.</h1>
+          <p class="sub">Sus clientes ven fotos, precios en su moneda y disponibilidad desde el celular, arman su orden en segundos y le llega sumada directo a su WhatsApp.</p>
           <div class="hero__acts">
-            <a class="btn btn--primary" href="#muestras">Ver muestras</a>
-            <a class="btn btn--secondary" href="#videos">Ver videos</a>
+            <a class="btn btn--primary" href="#muestras">
+              <span>Ver muestras</span>
+              <span class="btn__ico" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+              </span>
+            </a>
+            <a class="btn btn--ghost btn--plain" href="#videos">Ver videos en 30s</a>
           </div>
-          <div class="hero__facts">
+          <div class="hero__metrics">
             <div>
-              <span class="hero__fact-val">2 a 5 días</span>
-              <span class="hero__fact-lbl">Entrega en vivo</span>
+              <span class="metric__val num">2 a 5 días</span>
+              <span class="metric__lbl">Entrega funcionando</span>
             </div>
             <div>
-              <span class="hero__fact-val">0%</span>
-              <span class="hero__fact-lbl">Comisiones</span>
+              <span class="metric__val num">0%</span>
+              <span class="metric__lbl">Comisiones por pedido</span>
             </div>
             <div>
-              <span class="hero__fact-val">Dominio .com</span>
-              <span class="hero__fact-lbl">Primer año incluido</span>
+              <span class="metric__val">Dominio .com</span>
+              <span class="metric__lbl">Primer año incluido</span>
             </div>
           </div>
         </div>
 
-        <div class="showcase" aria-label="Sistemas destacados">
-          <a class="showcase__stage" id="showcaseLink" href="https://pizzeriamrpepe.com" target="_blank" rel="noopener">
-            <img id="showcaseImg" src="assets/images/landings/mr-pepe.jpg" alt="Sistema de pedidos de Pizzería Mr. Pepe" width="900" height="604">
-          </a>
-          <div class="showcase__bar">
-            <div class="showcase__meta">
-              <span class="showcase__name" id="showcaseName">Pizzería Mr. Pepe</span>
-              <span class="showcase__loc" id="showcaseDesc">Caracas, pedidos en USD y Bs.</span>
+        <!-- Double-Bezel Interactive Showcase -->
+        <div class="bezel bezel--spot stage-card" aria-label="Sistemas destacados en vivo">
+          <div class="bezel__core">
+            <a class="stage__viewport" id="showcaseLink" href="https://pizzeriamrpepe.com" target="_blank" rel="noopener">
+              <img id="showcaseImg" src="assets/images/landings/mr-pepe.jpg" alt="Sistema digital de Pizzería Mr. Pepe" width="900" height="604">
+            </a>
+            <div class="stage__info">
+              <div>
+                <span class="stage__name" id="showcaseName">Pizzería Mr. Pepe</span>
+                <span class="stage__desc" id="showcaseDesc">Pedidos en USD y Bs. con delivery por zona</span>
+              </div>
+              <a class="btn btn--ghost btn--sm" id="showcaseBtn" href="https://pizzeriamrpepe.com" target="_blank" rel="noopener">
+                <span>Abrir</span>
+                <span class="btn__ico" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+                </span>
+              </a>
             </div>
-            <a class="link-action" id="showcaseBtn" href="https://pizzeriamrpepe.com" target="_blank" rel="noopener">Abrir</a>
+            <div class="stage__dock" id="showcaseTabs" role="tablist" aria-label="Cambiar sistema destacado"></div>
           </div>
-          <div class="showcase__tabs" id="showcaseTabs" role="tablist" aria-label="Elegir sistema destacado"></div>
         </div>
       </div>
     </header>
 
-    <section class="sec statement-well" id="proceso">
-      <div class="container statement-grid">
-        <div>
-          <p class="statement__quote">Extraemos sus fotos y precios directo de su Instagram o lista actual para que no cargue nada.</p>
+    <!-- Asymmetric Bento Grid -->
+    <section class="sec" id="como-funciona">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <h2>Pensado para vender sin responder precios uno por uno.</h2>
+          <p class="sub">Un sistema propio hecho a medida para que sus clientes ordenen solos desde el teléfono y usted no pague mensualidades ni comisiones.</p>
         </div>
-        <dl class="statement__steps">
-          <div class="statement__step">
-            <dt>1. Mensaje por WhatsApp</dt>
-            <dd>Coordinamos todo por chat o correo, sin reuniones.</dd>
+
+        <div class="bento">
+          <div class="bezel bezel--spot bento__wide reveal">
+            <div class="bezel__core">
+              <div>
+                <div class="bento__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                </div>
+                <h3>Cero trabajo previo para su negocio</h3>
+                <p>Extraemos fotos, descripciones y precios directo de su Instagram o lista actual. En 2 a 5 días hábiles queda publicado con su primer año de dominio .com incluido.</p>
+              </div>
+              <div class="flow-strip">
+                <div class="flow-step"><span>01</span><strong>Nos pasa su IG o lista</strong></div>
+                <div class="flow-step"><span>02</span><strong>Armamos su catálogo</strong></div>
+                <div class="flow-step"><span>03</span><strong>Recibe pedidos listos</strong></div>
+              </div>
+            </div>
           </div>
-          <div class="statement__step">
-            <dt>2. Carga completa</dt>
-            <dd>Armamos fotos, precios, moneda local y modo dueño.</dd>
+
+          <div class="bezel bezel--spot bento__narrow reveal">
+            <div class="bezel__core bento__core--emerald">
+              <div>
+                <div class="bento__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+                </div>
+                <h3>Modo dueño desde el celular</h3>
+                <p>Actualice precios, ajuste la tasa del día o marque un producto como agotado en segundos sin depender de nadie.</p>
+              </div>
+              <div class="owner-pill">
+                <span>Tasa del día y precios</span>
+                <strong>Editable en vivo</strong>
+              </div>
+            </div>
           </div>
-          <div class="statement__step">
-            <dt>3. Prueba en celular</dt>
-            <dd>Revisa el carrito y ajustamos cualquier detalle.</dd>
+
+          <div class="bezel bezel--spot bento__narrow reveal">
+            <div class="bezel__core">
+              <div>
+                <div class="bento__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+                </div>
+                <h3>Fidelización por sellos</h3>
+                <p>Sus clientes acumulan compras en su tarjeta digital y regresan solos sin que tenga que volver a pagar anuncios por ellos.</p>
+              </div>
+              <div class="stamps-row" aria-hidden="true">
+                <div class="stamp-cell is-on">1</div>
+                <div class="stamp-cell is-on">2</div>
+                <div class="stamp-cell is-on">3</div>
+                <div class="stamp-cell">4</div>
+                <div class="stamp-cell">5</div>
+              </div>
+            </div>
           </div>
-          <div class="statement__step">
-            <dt>4. En vivo en 2 a 5 días</dt>
-            <dd>Publicado con primer año de dominio .com incluido.</dd>
+
+          <div class="bezel bezel--spot bento__wide reveal">
+            <div class="bezel__core">
+              <div>
+                <div class="bento__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                </div>
+                <h3>En su moneda local y con delivery sumado</h3>
+                <p>El cliente elige su zona de envío o retiro en tienda y el sistema calcula el total exacto antes de abrir su WhatsApp.</p>
+              </div>
+              <div class="currency-row">
+                <span class="curr-chip">USD</span>
+                <span class="curr-chip">Bolívares (BCV)</span>
+                <span class="curr-chip">Pesos COP / CLP / ARS</span>
+                <span class="curr-chip">Euros</span>
+              </div>
+            </div>
           </div>
-        </dl>
+        </div>
       </div>
     </section>
 
+    <!-- 30s Mobile Video Reels -->
     <section class="sec" id="videos">
-      <div class="container sec__rule">
-        <div class="sec__head">
-          <h2>Recorridos en video</h2>
-          <p class="sec__standfirst">Cómo pide su cliente y cómo llega la orden a WhatsApp.</p>
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <h2>Véalo en acción en treinta segundos.</h2>
+          <p class="sub">Recorridos cortos en formato celular para ver cómo compra su cliente y cómo llega la orden armada a su WhatsApp.</p>
         </div>
-        <div class="vgrid" id="videoGrid"></div>
+        <div class="vgrid reveal" id="videoGrid"></div>
       </div>
     </section>
 
+    <!-- Video Modal -->
     <div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="vmodalTitle" aria-hidden="true">
       <div class="vmodal__box">
         <div class="vmodal__top">
-          <strong class="vmodal__title" id="vmodalTitle">Demostración</strong>
-          <button type="button" class="vmodal__close" id="vmodalClose" aria-label="Cerrar video">Cerrar</button>
+          <strong id="vmodalTitle">Demostración</strong>
+          <button type="button" class="vmodal__close" id="vmodalClose" aria-label="Cerrar video">✕</button>
         </div>
         <video class="vmodal__video" id="vmodalPlayer" poster="assets/videos/01-hamburguesas-parrillas.jpg" controls playsinline preload="none"></video>
         <div class="vmodal__foot">
-          <span class="label-face">Sin comisiones</span>
-          <a class="btn btn--primary" id="vmodalDemoLink" href="https://fuego-sur-sistema.vercel.app" target="_blank" rel="noopener">Abrir demo</a>
+          <span>Sistema propio · 0% comisiones</span>
+          <a class="btn btn--accent btn--sm" id="vmodalDemoLink" href="https://fuego-sur-sistema.vercel.app" target="_blank" rel="noopener">
+            <span>Abrir demo</span>
+            <span class="btn__ico" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+            </span>
+          </a>
         </div>
       </div>
     </div>
 
+    <!-- Samples Gallery + Live ?negocio= Brand Tester -->
     <section class="sec" id="muestras">
-      <div class="container sec__rule">
-        <div class="sec__head">
-          <h2>Muestras por rubro</h2>
-          <p class="sec__standfirst">Sistemas interactivos que funcionan directo en el teléfono, adaptables a su marca y moneda.</p>
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <h2>Muestras por rubro listas para probar.</h2>
+          <p class="sub">Todas están publicadas y funcionan en el teléfono. Adaptamos el diseño a su marca, catálogo y moneda.</p>
         </div>
 
-        <div class="tester">
-          <div>
-            <h3 class="tester__title">Pruebe con el nombre de su negocio</h3>
-            <p class="tester__sub">Escriba su nombre comercial y abra una muestra personalizada al instante.</p>
+        <div class="bezel tester reveal">
+          <div class="bezel__core">
+            <div>
+              <div class="tester__title">Pruebe con el nombre de su negocio</div>
+              <p class="tester__sub">Escriba su nombre comercial y abra una muestra interactiva personalizada al instante.</p>
+            </div>
+            <form class="tester__form" id="brandTesterForm">
+              <label class="visually-hidden" for="testerName">Nombre de su negocio</label>
+              <input id="testerName" class="field" type="text" maxlength="42" placeholder="Ej. La Parrilla de Juan, Tienda Aura...">
+              <label class="visually-hidden" for="testerNiche">Tipo de negocio</label>
+              <select id="testerNiche" class="field">
+                <option value="https://brasa-barrio-sistema.vercel.app/">Comida y restaurante</option>
+                <option value="https://perchero-catalogo-demo.vercel.app/">Tienda y boutique</option>
+                <option value="https://vet-clinica-demo.vercel.app/">Clínica veterinaria</option>
+              </select>
+              <button type="submit" class="btn btn--accent">
+                <span>Probar ahora</span>
+                <span class="btn__ico" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+                </span>
+              </button>
+            </form>
           </div>
-          <form class="tester__form" id="brandTesterForm">
-            <label class="visually-hidden" for="testerName">Nombre de su negocio</label>
-            <input id="testerName" class="field-ctrl" type="text" maxlength="42" placeholder="Ej. La Parrilla de Juan">
-            <label class="visually-hidden" for="testerNiche">Rubro</label>
-            <select id="testerNiche" class="field-ctrl">
-              <option value="https://brasa-barrio-sistema.vercel.app/">Comida y restaurante</option>
-              <option value="https://perchero-catalogo-demo.vercel.app/">Tienda y boutique</option>
-              <option value="https://vet-clinica-demo.vercel.app/">Clínica veterinaria</option>
-            </select>
-            <button type="submit" class="btn btn--primary">Abrir muestra</button>
-          </form>
         </div>
 
         <div class="chips" id="chips" role="tablist" aria-label="Filtrar muestras por rubro"></div>
         <div class="grid" id="grid"></div>
-        <p class="catalog-note">Todos los sistemas se adaptan a la marca, productos, moneda y envíos de su negocio.</p>
+        <p class="catalog-note">Todos los sistemas se adaptan por completo a la identidad, productos, moneda y zonas de envío de su negocio.</p>
       </div>
     </section>
 
+    <!-- FAQ + Direct Studio Contact -->
     <section class="sec" id="preguntas">
-      <div class="container sec__rule faq-grid">
-        <div>
-          <h2>Trato directo</h2>
-          <p class="faq-intro">Atención directa por WhatsApp o correo.</p>
-          <div class="faq-acts">
-            <a class="btn btn--primary" data-umami-event="whatsapp" data-umami-event-ubicacion="abajo" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">WhatsApp</a>
-            <a class="btn btn--secondary" data-umami-event="correo" href="mailto:alejandromendoza6575757@gmail.com?subject=Men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Correo</a>
+      <div class="wrap faq-grid">
+        <div class="bezel contact-card reveal">
+          <div class="bezel__core">
+            <h2>Trato directo, sin intermediarios.</h2>
+            <p>Soy Alejandro Mendoza. Trabajo de forma remota con negocios en Latinoamérica, España y Estados Unidos. Coordinamos todo directo por WhatsApp o correo, sin reuniones largas.</p>
+            <div class="contact-card__acts">
+              <a class="btn btn--accent" data-umami-event="whatsapp" data-umami-event-ubicacion="abajo" target="_blank" rel="noopener" href="https://wa.me/584147039957?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20un%20men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">
+                <span>Escribir por WhatsApp</span>
+                <span class="btn__ico" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>
+                </span>
+              </a>
+              <a class="btn btn--ghost btn--plain" data-umami-event="correo" href="mailto:alejandromendoza6575757@gmail.com?subject=Men%C3%BA%20o%20cat%C3%A1logo%20digital%20para%20mi%20negocio">Enviar correo</a>
+            </div>
           </div>
         </div>
-        <div>
-          <details>
-            <summary>¿Debo cargar fotos?</summary>
-            <p>No. Sacamos todo de su Instagram o lista actual.</p>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>¿Tengo que enviar fotos y transcribir mis precios?</summary>
+            <p>No. Si ya tiene fotos y precios en su Instagram o lista actual, nosotros extraemos y organizamos todo para ahorrarle el trabajo previo.</p>
           </details>
           <details>
-            <summary>¿Puedo editar precios?</summary>
-            <p>Sí, desde el celular con modo dueño.</p>
+            <summary>¿Sigo atendiendo a mis clientes en mi mismo WhatsApp?</summary>
+            <p>Sí. El sistema solo ordena sus productos, precios y envíos para que el cliente le mande la orden ya armada y sumada directo a su WhatsApp.</p>
           </details>
           <details>
-            <summary>¿Plazo y dominio?</summary>
-            <p>De 2 a 5 días. Año 1 .com gratis; luego $20 al año.</p>
+            <summary>¿Puedo cambiar precios, tasa BCV o marcar agotados?</summary>
+            <p>Sí. El panel de Modo Dueño le permite editar precios, tasa del día o disponibilidad en segundos desde su celular.</p>
           </details>
           <details>
-            <summary>¿Forma de pago?</summary>
-            <p>50% al iniciar y 50% contra entrega.</p>
+            <summary>¿Cuánto tarda y cómo funciona el dominio .com?</summary>
+            <p>Entre 2 y 5 días hábiles desde que confirmamos el material. Incluye el primer año de dominio .com propio gratis; a partir del segundo año solo cuesta $20 al año, sin mensualidades.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se realiza el pago?</summary>
+            <p>Dividido en dos cuotas: 50% para iniciar y 50% al entregarle el sistema funcionando. Aceptamos Binance (USDT), Zelle, pagos internacionales y Pago Móvil.</p>
           </details>
         </div>
       </div>
@@ -189,50 +307,60 @@
   </main>
 
   <footer class="site-foot">
-    <div class="container foot__grid">
-      <div>
-        <span class="foot__lbl">Estudio</span>
-        <span class="foot__val">Alejandro Mendoza</span>
-      </div>
-      <div>
-        <span class="foot__lbl">WhatsApp</span>
-        <span class="foot__val">+58 414-703.99.57</span>
-      </div>
-      <div>
-        <span class="foot__lbl">Perfil</span>
-        <a class="link-action" href="index.html">Perfil técnico</a>
-      </div>
+    <div class="wrap foot__in">
+      <span>Alejandro Mendoza · +58 414-703.99.57</span>
+      <a href="index.html">Perfil técnico</a>
     </div>
   </footer>
 
   <script>
-    /* 1. Vitrina editorial del Hero */
+    /* 1. Mobile Island Drawer */
+    (function () {
+      var burger = document.getElementById("navBurger");
+      var drawer = document.getElementById("mobileDrawer");
+      function setDrawer(open) {
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+        drawer.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      }
+      burger.addEventListener("click", function () {
+        setDrawer(!drawer.classList.contains("is-open"));
+      });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { setDrawer(false); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawer(false);
+      });
+    })();
+
+    /* 2. Interactive Hero Double-Bezel Showcase */
     var HERO_SHOWCASE = [
       {
         name: "Pizzería Mr. Pepe",
         short: "Mr. Pepe",
-        desc: "Caracas, pedidos en USD y Bs.",
+        desc: "Pedidos en USD y Bs. con delivery por zona",
         img: "assets/images/landings/mr-pepe.jpg",
         url: "https://pizzeriamrpepe.com"
       },
       {
         name: "Papelón Latin Grill",
-        short: "Papelón Grill",
-        desc: "Atlanta, menú bilingüe en línea",
+        short: "Papelón",
+        desc: "Menú bilingüe completo para pick-up y delivery",
         img: "assets/images/landings/papelon.jpg",
         url: "https://papelon-latin-grill.vercel.app"
       },
       {
         name: "Moda Caraqueña",
-        short: "Moda Caraqueña",
-        desc: "Caracas, catálogo de tallas reales",
+        short: "Moda Ccs",
+        desc: "Catálogo de sneakers por marca y tallas reales",
         img: "assets/images/landings/gigolo-vip.jpg",
         url: "https://modacaraquena.com"
       },
       {
         name: "Cocoa Market",
-        short: "Cocoa Market",
-        desc: "Lechería, precios USD y Bs. BCV",
+        short: "Cocoa Mkt",
+        desc: "Bodegón con precios USD y Bs. a tasa BCV en vivo",
         img: "assets/images/landings/cocoa-market.jpg",
         url: "https://cocoa-market-demo.vercel.app"
       }
@@ -254,7 +382,7 @@
           img.src = item.img;
           img.alt = "Sistema digital de " + item.name;
           img.classList.remove("is-swapping");
-        }, 100);
+        }, 120);
       } else {
         img.src = item.img;
         img.alt = "Sistema digital de " + item.name;
@@ -266,8 +394,9 @@
       descEl.textContent = item.desc;
 
       tabsEl.innerHTML = HERO_SHOWCASE.map(function (s, idx) {
-        return '<button type="button" role="tab" aria-selected="' + (idx === heroIdx ? "true" : "false") + '" class="showcase__tab' + (idx === heroIdx ? " is-active" : "") + '" data-hidx="' + idx + '">' +
-          '<span class="showcase__tab-title">' + s.short + '</span></button>';
+        return '<button type="button" role="tab" aria-selected="' + (idx === heroIdx ? "true" : "false") + '" class="dock-item' + (idx === heroIdx ? " is-active" : "") + '" data-hidx="' + idx + '">' +
+          '<img class="dock-item__thumb" src="' + s.img + '" alt="" width="34" height="26">' +
+          '<span class="dock-item__txt">' + s.short + '</span></button>';
       }).join("");
     }
 
@@ -281,67 +410,75 @@
     });
     renderShowcase(false);
 
-    /* 2. Muestras por rubro (34 sistemas en línea) */
+    /* 3. 34-System Samples Gallery */
     var GROUPS = [
       { title: "Restaurantes", items: [
-        { slug: "brasa-barrio", name: "Brasa Barrio", type: "Hamburguesería, modo dueño y sellos", url: "https://brasa-barrio-sistema.vercel.app" },
-        { slug: "la-pietra", name: "La Pietra", type: "Pizzería con armador mitad y mitad", url: "https://la-pietra-concept.vercel.app" },
-        { slug: "obrador-alba", name: "Obrador Alba", type: "Panadería artesanal y encargos", url: "https://obrador-alba-concept.vercel.app" },
-        { slug: "fuego-sur", name: "Fuego Sur", type: "Smash burgers y comanda térmica", url: "https://fuego-sur-sistema.vercel.app" },
+        { slug: "mr-pepe", name: "Pizzería Mr. Pepe", type: "Pizzería · pedidos en USD y Bs.", url: "https://pizzeriamrpepe.com" },
+        { slug: "papelon", name: "Papelón Latin Grill", type: "Restaurante venezolano bilingüe", url: "https://papelon-latin-grill.vercel.app" },
+        { slug: "brasa-barrio", name: "Brasa & Barrio", type: "Hamburguesería · modo dueño y sellos", url: "https://brasa-barrio-sistema.vercel.app" },
+        { slug: "la-pietra", name: "La Pietra", type: "Pizzería · armador mitad y mitad", url: "https://la-pietra-concept.vercel.app" },
+        { slug: "obrador-alba", name: "Obrador Alba", type: "Panadería masa madre y encargos", url: "https://obrador-alba-concept.vercel.app" },
+        { slug: "fuego-sur", name: "Fuego Sur", type: "Smash burgers · comanda 80mm", url: "https://fuego-sur-sistema.vercel.app" },
         { slug: "el-budare", name: "El Budare", type: "Cachapería y arepera con Pago Móvil", url: "https://el-budare-concept-woad.vercel.app" },
-        { slug: "nori-roll", name: "Nori Roll", type: "Sushi bar con armador de barcos", url: "https://nori-roll-concept.vercel.app" },
-        { slug: "miel-y-miga", name: "Miel y Miga", type: "Pastelería de encargos y fidelidad", url: "https://miel-y-miga-concept.vercel.app" },
+        { slug: "nori-roll", name: "Nori & Roll", type: "Sushi bar · armador de barcos", url: "https://nori-roll-concept.vercel.app" },
+        { slug: "miel-y-miga", name: "Miel & Miga", type: "Pastelería de encargos y fidelidad", url: "https://miel-y-miga-concept.vercel.app" },
         { slug: "mordisco", name: "Mordisco", type: "Hamburguesería con armado visual", url: "https://mordisco-concept.vercel.app" },
         { slug: "la-espiga", name: "La Espiga", type: "Panadería y repostería", url: "https://la-espiga-concept.vercel.app" },
         { slug: "tostao", name: "Tostao", type: "Café de especialidad", url: "https://tostao-concept.vercel.app" },
         { slug: "la-fetta", name: "La Fetta", type: "Pizzería clásica", url: "https://la-fetta-concept.vercel.app" },
         { slug: "casa-vintage", name: "Casa Origen", type: "Cocina de autor", url: "https://casa-origen-seven.vercel.app" },
-        { slug: "que-sancocho", name: "Fogón Criollo", type: "Restaurante tradicional", url: "https://fogon-criollo-plum.vercel.app" },
-        { slug: "mr-pepe", name: "Pizzería Mr. Pepe", type: "Pizzería, pedidos en USD y Bs.", url: "https://pizzeriamrpepe.com" },
-        { slug: "papelon", name: "Papelón Latin Grill", type: "Restaurante venezolano bilingüe", url: "https://papelon-latin-grill.vercel.app" }
+        { slug: "que-sancocho", name: "Fogón Criollo", type: "Restaurante tradicional", url: "https://fogon-criollo-plum.vercel.app" }
       ]},
       { title: "Bodegones", items: [
-        { slug: "cocoa-market", name: "Cocoa Market", type: "Bodegón con precios USD y Bs. BCV", url: "https://cocoa-market-demo.vercel.app" }
+        { slug: "cocoa-market", name: "Cocoa Market", type: "Bodegón · precios USD y Bs. tasa BCV", url: "https://cocoa-market-demo.vercel.app" }
       ]},
       { title: "Tiendas", items: [
-        { slug: "perchero", name: "Perchero Studio", type: "Catálogo de ropa, tallas y mayorista", url: "https://perchero-catalogo-demo.vercel.app" },
+        { slug: "gigolo-vip", name: "Moda Caraqueña", type: "Catálogo de sneakers por marca", url: "https://modacaraquena.com" },
+        { slug: "perchero", name: "Perchero Studio", type: "Catálogo de ropa · tallas y mayorista", url: "https://perchero-catalogo-demo.vercel.app" },
         { slug: "solare", name: "Solaré", type: "Moda playa con tallas y bolsa", url: "https://solare-concept.vercel.app" },
-        { slug: "santal", name: "Santal Atelier", type: "Perfumería, decants y mayorista", url: "https://santal-concept.vercel.app" },
+        { slug: "santal", name: "Santal Atelier", type: "Perfumería · decants y mayorista", url: "https://santal-concept.vercel.app" },
         { slug: "atelier-botanica", name: "Atelier Botánica", type: "Floristería con tarjeta en vivo", url: "https://atelier-botanica-concept.vercel.app" },
         { slug: "percha", name: "Percha", type: "Boutique con perchero interactivo", url: "https://percha-concept.vercel.app" },
         { slug: "marea", name: "Marea", type: "Boutique femenina", url: "https://marea-boutique-concept.vercel.app" },
-        { slug: "bloque", name: "Bloque", type: "Streetwear y lanzamientos", url: "https://bloque-streetwear-concept.vercel.app" },
-        { slug: "pulso", name: "Pulso", type: "Ropa deportiva", url: "https://pulso-performance-concept.vercel.app" },
-        { slug: "gigolo-vip", name: "Moda Caraqueña", type: "Catálogo de sneakers por marca", url: "https://modacaraquena.com" }
+        { slug: "bloque", name: "Bloque.", type: "Streetwear y lanzamientos", url: "https://bloque-streetwear-concept.vercel.app" },
+        { slug: "pulso", name: "Pulso.", type: "Ropa deportiva", url: "https://pulso-performance-concept.vercel.app" }
       ]},
       { title: "Salud y mascotas", items: [
-        { slug: "vet-clinica", name: "Huella Viva Vet", type: "Clínica veterinaria, citas y pet shop", url: "https://vet-clinica-demo.vercel.app" },
+        { slug: "vet-clinica", name: "Huella Viva Vet", type: "Clínica veterinaria · citas y pet shop", url: "https://vet-clinica-demo.vercel.app" },
         { slug: "vitra", name: "Vitra Salud", type: "Centro médico y citas", url: "https://vitra-salud-concept.vercel.app" },
         { slug: "lumina-dental", name: "Lumina Dental", type: "Clínica odontológica", url: "https://lumina-dental-concept.vercel.app" },
         { slug: "alba", name: "Alba Spa", type: "Estética y agenda de rituales", url: "https://alba-spa-concept.vercel.app" }
       ]},
       { title: "Automotriz", items: [
-        { slug: "torque-sur", name: "Torque Sur", type: "Repuestos con buscador por modelo", url: "https://torque-sur-repuestos.vercel.app" },
+        { slug: "torque-sur", name: "Torque Sur", type: "Repuestos · buscador por modelo", url: "https://torque-sur-repuestos.vercel.app" },
         { slug: "rodada-cauchos", name: "Rodada", type: "Cauchera por medida y turnos", url: "https://rodada-cauchos.vercel.app" },
         { slug: "destello-lujos", name: "Destello", type: "Iluminación LED y accesorios", url: "https://destello-lujos.vercel.app" },
-        { slug: "carril", name: "Carril", type: "Inventario de vehículos y cuotas", url: "https://carril-concept.vercel.app" },
+        { slug: "carril", name: "Carril", type: "Vehículos seminuevos y cuotas", url: "https://carril-concept.vercel.app" },
         { slug: "rodante", name: "Rodante", type: "Motos, bicicletas y taller", url: "https://rodante-concept.vercel.app" }
       ]}
     ];
 
-    var FEATURED = ["mr-pepe", "papelon", "gigolo-vip", "cocoa-market", "brasa-barrio", "perchero", "vet-clinica", "obrador-alba", "la-pietra"];
+    var FEATURED = [
+      "mr-pepe", "papelon", "gigolo-vip",
+      "cocoa-market", "brasa-barrio", "perchero",
+      "vet-clinica", "obrador-alba", "la-pietra",
+      "fuego-sur", "atelier-botanica", "torque-sur"
+    ];
     var all = [];
     GROUPS.forEach(function (g) { g.items.forEach(function (i) { all.push(i); }); });
     var current = "Destacadas";
     var chips = document.getElementById("chips");
     var grid = document.getElementById("grid");
 
+    var ARROW_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/></svg>';
+
     function card(i, idx) {
       var loadAttr = idx < 6 ? "eager" : "lazy";
-      return '<a class="card" data-umami-event="abrir-sitio" data-umami-event-sitio="' + i.name + '" href="' + i.url + '" target="_blank" rel="noopener">' +
-        '<figure class="card__fig"><img src="assets/images/landings/' + i.slug + '.jpg" alt="Sistema digital de ' + i.name + '" width="900" height="604" loading="' + loadAttr + '" decoding="async"></figure>' +
-        '<div class="card__meta"><span class="card__name">' + i.name + '</span><span class="card__go">Abrir</span></div>' +
-        '<span class="card__type">' + i.type + '</span></a>';
+      return '<a class="bezel bezel--spot proj-card" data-umami-event="abrir-sitio" data-umami-event-sitio="' + i.name + '" href="' + i.url + '" target="_blank" rel="noopener">' +
+        '<div class="bezel__core">' +
+        '<div class="proj-card__img"><img src="assets/images/landings/' + i.slug + '.jpg" alt="Sistema digital de ' + i.name + '" width="900" height="604" loading="' + loadAttr + '" decoding="async"></div>' +
+        '<div class="proj-card__body"><div><span class="proj-card__name">' + i.name + '</span><span class="proj-card__type">' + i.type + '</span></div>' +
+        '<span class="proj-card__arrow" aria-hidden="true">' + ARROW_SVG + '</span></div></div></a>';
     }
 
     function countFor(label) {
@@ -389,10 +526,10 @@
       window.open(targetUrl, "_blank", "noopener");
     });
 
-    /* 3. Videos de treinta segundos */
+    /* 4. 30s Video Reels */
     var VIDEOS = [
       { file: "01-hamburguesas-parrillas", title: "Hamburguesas", sub: "Moneda local y comanda", dur: "0:45", demo: "https://fuego-sur-sistema.vercel.app" },
-      { file: "02-pizzerias", title: "Pizzerías", sub: "Mitad y mitad con extras", dur: "0:38", demo: "https://la-pietra-concept.vercel.app" },
+      { file: "02-pizzerias", title: "Pizzerías", sub: "Mitad y mitad + extras", dur: "0:38", demo: "https://la-pietra-concept.vercel.app" },
       { file: "03-comida-venezolana", title: "Areperas", sub: "Rellenos y Pago Móvil", dur: "0:38", demo: "https://el-budare-concept-woad.vercel.app" },
       { file: "04-sushi", title: "Sushi", sub: "Barcos y club de sellos", dur: "0:37", demo: "https://nori-roll-concept.vercel.app" },
       { file: "05-ropa-boutiques", title: "Boutiques", sub: "Tallas y modo dueño", dur: "0:45", demo: "https://perchero-catalogo-demo.vercel.app" },
@@ -406,12 +543,13 @@
     var lastTrigger = null;
 
     vgrid.innerHTML = VIDEOS.map(function (v, idx) {
-      return '<article class="vcard">' +
-        '<div class="vthumb"><img src="assets/videos/' + v.file + '.jpg" alt="Recorrido de ' + v.title + '" width="540" height="840" loading="lazy" decoding="async"></div>' +
-        '<div class="vcard__head"><h3 class="vcard__title">' + v.title + '</h3><span class="vcard__dur">' + v.dur + '</span></div>' +
-        '<p class="vcard__sub">' + v.sub + '</p>' +
-        '<button type="button" class="btn btn--secondary vcard__play" data-vidx="' + idx + '" data-umami-event="ver-video" data-umami-event-rubro="' + v.title + '">Ver video</button>' +
-        '</article>';
+      return '<div class="bezel bezel--spot vcard">' +
+        '<button type="button" class="bezel__core" data-vidx="' + idx + '" data-umami-event="ver-video" data-umami-event-rubro="' + v.title + '">' +
+        '<div class="vthumb"><img src="assets/videos/' + v.file + '.jpg" alt="Recorrido de ' + v.title + '" width="540" height="900" loading="lazy" decoding="async">' +
+        '<span class="vdur num">' + v.dur + '</span>' +
+        '<span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>' +
+        '<div class="vmeta"><span class="vtitle">' + v.title + '</span><span class="vsub">' + v.sub + '</span></div>' +
+        '</button></div>';
     }).join("");
 
     function closeVideoModal() {
@@ -441,7 +579,36 @@
     vmodal.addEventListener("click", function (e) { if (e.target === vmodal) closeVideoModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && vmodal.classList.contains("is-open")) closeVideoModal(); });
 
-    /* 4. Rastreo de referidos (?ref=usuario) */
+    /* 5. Cursor Spotlight on Double-Bezel Cards (desktop pointer only) */
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.addEventListener("pointermove", function (e) {
+        var el = e.target.closest(".bezel--spot");
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        el.style.setProperty("--my", (e.clientY - r.top) + "px");
+      }, { passive: true });
+    }
+
+    /* 6. IntersectionObserver Staggered Scroll Reveals */
+    (function () {
+      var nodes = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        nodes.forEach(function (n) { n.classList.add("is-in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      nodes.forEach(function (n) { io.observe(n); });
+    })();
+
+    /* 7. Rastreo de referidos (?ref=usuario) */
     (function () {
       var REF_API = "https://portal-comercial-am.vercel.app/api/ref";
       var KEY = "am_partner_ref_v1";
