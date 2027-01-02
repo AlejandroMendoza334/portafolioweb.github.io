@@ -30,10 +30,6 @@
             --accent-tint: #b8dac6;
             --forest-dark: #151c18;
             --forest-panel: #1d2621;
-            --wa-head: #075e54;
-            --wa-bg: #efeae2;
-            --wa-bubble: #d9fdd3;
-            --wa-ink: #111b21;
             --shadow-sm: 0 8px 20px -12px rgba(24, 22, 16, .22), 0 0 0 1px rgba(22, 24, 20, .08);
             --shadow-md: 0 24px 52px -24px rgba(24, 22, 16, .34), 0 0 0 1px rgba(22, 24, 20, .09);
             --shadow-lg: 0 36px 76px -28px rgba(20, 24, 18, .44), 0 0 0 1px rgba(22, 24, 20, .1);
@@ -279,226 +275,116 @@
             margin-top: 2px;
         }
 
-        /* Simulador Interactivo WhatsApp */
-        .sim {
-            background: var(--paper);
-            border-radius: 20px;
-            padding: 18px;
-            box-shadow: var(--shadow-lg);
+        /* Vitrina editorial de sistemas en el Hero */
+        .showcase {
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
-        .sim__top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .sim__label {
-            font-size: .76rem;
-            font-weight: 800;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-        .sim__badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: .75rem;
-            font-weight: 700;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-        .sim__badge::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-        .sim__tabs {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 6px;
+        .showcase__stage {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
             background: var(--paper-2);
-            padding: 4px;
-            border-radius: 12px;
-        }
-        .sim__tab {
-            padding: 8px 6px;
-            border-radius: 9px;
-            font-size: .79rem;
-            font-weight: 700;
-            color: var(--muted);
-            text-align: center;
-            transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out), box-shadow 180ms ease;
-        }
-        .sim__tab:active { transform: scale(0.97); }
-        .sim__tab.is-active {
-            background: var(--paper);
-            color: var(--ink);
-            box-shadow: 0 2px 8px rgba(22, 24, 20, .1);
-        }
-
-        .sim__items {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .sim__item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: var(--bg);
-            border: 1px solid var(--line);
-            text-align: left;
-            transition: border-color 160ms ease, background-color 160ms ease, transform 140ms var(--ease-out);
-        }
-        .sim__item:active { transform: scale(0.98); }
-        .sim__item.is-selected {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-        }
-        .sim__item-name {
-            display: block;
-            font-size: .82rem;
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.25;
-        }
-        .sim__item-price {
-            display: block;
-            font-size: .75rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-        .sim__item-check {
-            flex: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 1.5px solid var(--line-strong);
-            display: grid;
-            place-items: center;
-            font-size: .76rem;
-            font-weight: 800;
-            color: var(--muted);
-            background: var(--paper);
-            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-        }
-        .sim__item.is-selected .sim__item-check {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-        }
-
-        /* Mini WhatsApp Business auténtico */
-        .wa-preview {
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid rgba(22, 24, 20, .12);
-        }
-        .wa-preview__head {
-            background: var(--wa-head);
-            color: #fff;
-            padding: 9px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .wa-preview__id {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            min-width: 0;
-        }
-        .wa-preview__av {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, .18);
-            display: grid;
-            place-items: center;
-            font-weight: 800;
-            font-size: .76rem;
-            flex: none;
-        }
-        .wa-preview__title {
-            font-size: .82rem;
-            font-weight: 700;
-            display: block;
-            line-height: 1.15;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .wa-preview__sub {
-            font-size: .69rem;
-            opacity: .84;
+            aspect-ratio: 900 / 604;
+            box-shadow: var(--shadow-lg);
             display: block;
         }
-        .wa-preview__tag {
-            font-size: .68rem;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, .16);
-            white-space: nowrap;
+        .showcase__img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: opacity 240ms var(--ease-out), transform 420ms var(--ease-out);
         }
-        .wa-preview__body {
-            background: var(--wa-bg);
-            padding: 12px 14px;
+        .showcase__img.is-swapping {
+            opacity: .35;
+            transform: scale(1.015);
         }
-        .wa-bubble {
-            background: var(--wa-bubble);
-            color: var(--wa-ink);
-            border-radius: 10px 10px 2px 10px;
-            padding: 10px 12px;
-            font-size: .78rem;
-            line-height: 1.45;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, .09);
-            white-space: pre-line;
-            transition: opacity 160ms ease;
+        @media (hover: hover) and (pointer: fine) {
+            .showcase__stage:hover .showcase__img { transform: scale(1.025); }
+            .showcase__stage:hover .showcase__open { background: var(--ink); color: var(--paper); }
         }
-        .wa-bubble__time {
-            display: block;
-            text-align: right;
-            font-size: .68rem;
-            color: #54656f;
-            margin-top: 4px;
-        }
-
-        .sim__foot {
+        .showcase__bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            flex-wrap: wrap;
+            padding: 4px 2px 0;
         }
-        .sim__hint {
-            font-size: .78rem;
-            color: var(--muted);
+        .showcase__meta {
+            min-width: 0;
         }
-        .sim__open {
-            font-size: .83rem;
+        .showcase__name {
             font-weight: 800;
-            color: var(--accent);
+            font-size: .95rem;
+            color: var(--ink);
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            transition: gap 180ms var(--ease-out);
+            gap: 8px;
+        }
+        .showcase__loc {
+            display: block;
+            font-size: .81rem;
+            color: var(--muted);
+        }
+        .showcase__open {
+            flex: none;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--ink);
+            background: var(--paper);
+            border: 1px solid var(--line-strong);
+            padding: 7px 14px;
+            border-radius: 999px;
+            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms var(--ease-out);
+        }
+        .showcase__open:active { transform: scale(0.97); }
+        .showcase__tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+        }
+        .showcase__tab {
+            text-align: left;
+            padding: 6px 0 4px;
+            border-top: 2px solid transparent;
+            margin-top: -13px;
+            transition: border-color 200ms var(--ease-out), color 180ms ease;
+        }
+        .showcase__tab b {
+            display: block;
+            font-size: .82rem;
+            font-weight: 800;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 180ms ease;
+        }
+        .showcase__tab span {
+            display: block;
+            font-size: .73rem;
+            color: var(--muted);
+            opacity: .78;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .showcase__tab.is-active {
+            border-top-color: var(--accent);
+        }
+        .showcase__tab.is-active b {
+            color: var(--ink);
+        }
+        .showcase__tab.is-active span {
+            color: var(--accent);
+            opacity: 1;
         }
         @media (hover: hover) and (pointer: fine) {
-            .sim__open:hover { gap: 8px; }
+            .showcase__tab:hover b { color: var(--ink); }
         }
 
         @media (max-width: 960px) {
@@ -506,8 +392,8 @@
             .hero__stats { max-width: none; }
         }
         @media (max-width: 480px) {
-            .sim__tabs { grid-template-columns: repeat(2, 1fr); }
-            .sim__items { grid-template-columns: 1fr; }
+            .showcase__tabs { grid-template-columns: repeat(2, 1fr); gap: 8px 14px; }
+            .showcase__tab { margin-top: 0; padding-top: 8px; border-top-color: var(--line); }
             .hero__stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
             .hero__stat strong { font-size: .98rem; }
         }
@@ -1142,36 +1028,19 @@
                     </div>
                 </div>
 
-                <!-- Simulador interactivo en vivo -->
-                <div class="sim" aria-label="Simulador interactivo de pedido a WhatsApp">
-                    <div class="sim__top">
-                        <span class="sim__label">Pruébalo aquí en 5 segundos</span>
-                        <span class="sim__badge">Pedido directo a WhatsApp</span>
-                    </div>
-                    <div class="sim__tabs" id="simTabs" role="tablist" aria-label="Elegir rubro de ejemplo"></div>
-                    <div class="sim__items" id="simItems"></div>
-                    <div class="wa-preview">
-                        <div class="wa-preview__head">
-                            <div class="wa-preview__id">
-                                <div class="wa-preview__av" id="simAv">BB</div>
-                                <div>
-                                    <span class="wa-preview__title" id="simBiz">Brasa &amp; Barrio</span>
-                                    <span class="wa-preview__sub">Cuenta de empresa · en línea</span>
-                                </div>
-                            </div>
-                            <span class="wa-preview__tag">Vista WhatsApp</span>
+                <!-- Vitrina editorial interactiva de sistemas reales -->
+                <div class="showcase" aria-label="Sistemas destacados en vivo">
+                    <a class="showcase__stage" id="showcaseLink" href="https://pizzeriamrpepe.com" target="_blank" rel="noopener">
+                        <img class="showcase__img" id="showcaseImg" src="assets/images/landings/mr-pepe.jpg" alt="Sistema de pedidos de Pizzería Mr. Pepe" width="900" height="604">
+                    </a>
+                    <div class="showcase__bar">
+                        <div class="showcase__meta">
+                            <span class="showcase__name"><span id="showcaseName">Pizzería Mr. Pepe</span> <span class="tag tag-live" id="showcaseBadge">Cliente real</span></span>
+                            <span class="showcase__loc" id="showcaseDesc">La Carlota, Caracas · pedidos en USD y Bs. directo a WhatsApp</span>
                         </div>
-                        <div class="wa-preview__body">
-                            <div class="wa-bubble">
-                                <div id="simWaText"></div>
-                                <span class="wa-bubble__time" id="simWaTime">12:00 p. m. ✓✓</span>
-                            </div>
-                        </div>
+                        <a class="showcase__open" id="showcaseBtn" href="https://pizzeriamrpepe.com" target="_blank" rel="noopener">Abrir en vivo →</a>
                     </div>
-                    <div class="sim__foot">
-                        <span class="sim__hint">Toca cualquier producto arriba para ver el total actualizarse.</span>
-                        <a class="sim__open" id="simDemoLink" href="https://brasa-barrio-sistema.vercel.app" target="_blank" rel="noopener">Abrir demo completa →</a>
-                    </div>
+                    <div class="showcase__tabs" id="showcaseTabs" role="tablist" aria-label="Seleccionar sistema destacado"></div>
                 </div>
             </div>
         </header>
@@ -1399,153 +1268,95 @@
     </footer>
 
     <script>
-        /* ---------------- 1. Simulador Interactivo del Hero ---------------- */
-        var SIM_PRESETS = [
+        /* ---------------- 1. Vitrina editorial interactiva del Hero ---------------- */
+        var HERO_SHOWCASE = [
             {
-                id: "comida",
-                label: "Comida",
-                av: "BB",
-                biz: "Brasa & Barrio",
-                demo: "https://brasa-barrio-sistema.vercel.app",
-                delivery: 2.00,
-                zone: "Delivery local",
-                currency: "USD",
-                items: [
-                    { name: "Doble Smash Clásica", price: 8.50, selected: true },
-                    { name: "Papas Cheddar & Bacon", price: 4.00, selected: true },
-                    { name: "Combo Parrilla x2", price: 16.00, selected: false },
-                    { name: "Limonada de Papelón", price: 2.50, selected: false }
-                ]
+                name: "Pizzería Mr. Pepe",
+                short: "Mr. Pepe",
+                niche: "Pizzería · Caracas",
+                desc: "La Carlota, Caracas · pedidos en USD y Bs. directo a WhatsApp",
+                img: "assets/images/landings/mr-pepe.jpg",
+                url: "https://pizzeriamrpepe.com",
+                badge: "Cliente real",
+                badgeClass: "tag tag-live"
             },
             {
-                id: "bodegon",
-                label: "Bodegón BCV",
-                av: "CM",
-                biz: "Cocoa Market · Lechería",
-                demo: "https://cocoa-market-demo.vercel.app",
-                delivery: 2.00,
-                zone: "Lechería / El Morro",
-                currency: "BCV",
-                bcv: 950.65,
-                items: [
-                    { name: "Tide Líquido 5.02L", price: 22.50, selected: true },
-                    { name: "Café Folgers 1.23 kg", price: 18.00, selected: true },
-                    { name: "Mermelada St. Dalfour", price: 6.50, selected: false },
-                    { name: "Nutella 750 g", price: 9.80, selected: false }
-                ]
+                name: "Papelón Latin Grill",
+                short: "Papelón Grill",
+                niche: "Restaurante · Atlanta",
+                desc: "Morrow, Atlanta · menú bilingüe (ES/EN) listo para pick-up y delivery",
+                img: "assets/images/landings/papelon.jpg",
+                url: "https://papelon-latin-grill.vercel.app",
+                badge: "Cliente real",
+                badgeClass: "tag tag-live"
             },
             {
-                id: "boutique",
-                label: "Boutique",
-                av: "PS",
-                biz: "Perchero Studio",
-                demo: "https://perchero-catalogo-demo.vercel.app",
-                delivery: 0,
-                zone: "Envío nacional MRW",
-                currency: "USD",
-                items: [
-                    { name: "Camisa Lino Arena (Talla M)", price: 28.00, selected: true },
-                    { name: "Pantalón Pinzas Negro (32)", price: 36.00, selected: false },
-                    { name: "Set Oversize Algodón (S)", price: 32.00, selected: true },
-                    { name: "Bolso Tote Lona", price: 19.00, selected: false }
-                ]
+                name: "Moda Caraqueña",
+                short: "Moda Caraqueña",
+                niche: "Sneakers · Caracas",
+                desc: "C.C. San Ignacio · catálogo real por marca y tallas EU en stock",
+                img: "assets/images/landings/gigolo-vip.jpg",
+                url: "https://modacaraquena.com",
+                badge: "Cliente real",
+                badgeClass: "tag tag-live"
             },
             {
-                id: "vet",
-                label: "Veterinaria",
-                av: "HV",
-                biz: "Clínica Huella Viva",
-                demo: "https://vet-clinica-demo.vercel.app",
-                delivery: 0,
-                zone: "Retiro o consulta en clínica",
-                currency: "USD",
-                items: [
-                    { name: "Consulta general + vacuna", price: 25.00, selected: true },
-                    { name: "Alimento perro adulto 3 kg", price: 22.00, selected: true },
-                    { name: "Baño y peluquería canina", price: 18.00, selected: false },
-                    { name: "Pipeta antipulgas", price: 11.50, selected: false }
-                ]
+                name: "Cocoa Market",
+                short: "Cocoa Market",
+                niche: "Bodegón · Tasa BCV",
+                desc: "Lechería · precios en USD y bolívares a tasa BCV + Modo Dueño",
+                img: "assets/images/landings/cocoa-market.jpg",
+                url: "https://cocoa-market-demo.vercel.app",
+                badge: "Muestra BCV",
+                badgeClass: "tag tag-new"
             }
         ];
-        var simActive = 0;
+        var heroIdx = 0;
 
-        function fmtBs(usd, rate) {
-            return "Bs. " + (usd * rate).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
+        function renderShowcase(animate) {
+            var item = HERO_SHOWCASE[heroIdx];
+            var img = document.getElementById("showcaseImg");
+            var link = document.getElementById("showcaseLink");
+            var btn = document.getElementById("showcaseBtn");
+            var nameEl = document.getElementById("showcaseName");
+            var badgeEl = document.getElementById("showcaseBadge");
+            var descEl = document.getElementById("showcaseDesc");
+            var tabsEl = document.getElementById("showcaseTabs");
 
-        function renderSim() {
-            var preset = SIM_PRESETS[simActive];
-            var tabsEl = document.getElementById("simTabs");
-            var itemsEl = document.getElementById("simItems");
-            var avEl = document.getElementById("simAv");
-            var bizEl = document.getElementById("simBiz");
-            var waTextEl = document.getElementById("simWaText");
-            var linkEl = document.getElementById("simDemoLink");
-
-            tabsEl.innerHTML = SIM_PRESETS.map(function (p, idx) {
-                return '<button type="button" role="tab" aria-selected="' + (idx === simActive ? "true" : "false") + '" class="sim__tab' + (idx === simActive ? " is-active" : "") + '" data-sidx="' + idx + '">' + p.label + '</button>';
-            }).join("");
-
-            itemsEl.innerHTML = preset.items.map(function (it, idx) {
-                var priceLabel = preset.currency === "BCV"
-                    ? "$" + it.price.toFixed(2) + " · " + fmtBs(it.price, preset.bcv)
-                    : "$" + it.price.toFixed(2);
-                return '<button type="button" class="sim__item' + (it.selected ? " is-selected" : "") + '" data-iidx="' + idx + '">' +
-                    '<span><span class="sim__item-name">' + it.name + '</span><span class="sim__item-price num">' + priceLabel + '</span></span>' +
-                    '<span class="sim__item-check" aria-hidden="true">' + (it.selected ? "✓" : "+") + '</span></button>';
-            }).join("");
-
-            avEl.textContent = preset.av;
-            bizEl.textContent = preset.biz;
-            linkEl.href = preset.demo;
-
-            var chosen = preset.items.filter(function (i) { return i.selected; });
-            var sub = chosen.reduce(function (acc, i) { return acc + i.price; }, 0);
-            var total = chosen.length ? sub + preset.delivery : 0;
-
-            var lines = ["Hola " + preset.biz + ", quiero confirmar este pedido:"];
-            if (!chosen.length) {
-                lines.push("• (Toca un producto arriba para agregarlo)");
+            if (animate) {
+                img.classList.add("is-swapping");
+                setTimeout(function () {
+                    img.src = item.img;
+                    img.alt = "Sistema digital de " + item.name;
+                    img.classList.remove("is-swapping");
+                }, 110);
             } else {
-                chosen.forEach(function (c) {
-                    lines.push("• 1× " + c.name + " — $" + c.price.toFixed(2));
-                });
-                if (preset.delivery > 0) {
-                    lines.push("Entrega: " + preset.zone + " ($" + preset.delivery.toFixed(2) + ")");
-                } else {
-                    lines.push("Entrega: " + preset.zone);
-                }
-                if (preset.currency === "BCV") {
-                    lines.push("Total: $" + total.toFixed(2) + " (" + fmtBs(total, preset.bcv) + " a tasa BCV)");
-                } else {
-                    lines.push("Total: $" + total.toFixed(2));
-                }
+                img.src = item.img;
+                img.alt = "Sistema digital de " + item.name;
             }
-            waTextEl.textContent = lines.join("\n");
+
+            link.href = item.url;
+            btn.href = item.url;
+            nameEl.textContent = item.name;
+            badgeEl.textContent = item.badge;
+            badgeEl.className = item.badgeClass;
+            descEl.textContent = item.desc;
+
+            tabsEl.innerHTML = HERO_SHOWCASE.map(function (s, idx) {
+                return '<button type="button" role="tab" aria-selected="' + (idx === heroIdx ? "true" : "false") + '" class="showcase__tab' + (idx === heroIdx ? " is-active" : "") + '" data-hidx="' + idx + '">' +
+                    '<b>' + s.short + '</b><span>' + s.niche + '</span></button>';
+            }).join("");
         }
 
-        document.getElementById("simTabs").addEventListener("click", function (e) {
-            var b = e.target.closest("[data-sidx]");
+        document.getElementById("showcaseTabs").addEventListener("click", function (e) {
+            var b = e.target.closest("[data-hidx]");
             if (!b) return;
-            simActive = parseInt(b.dataset.sidx, 10);
-            renderSim();
+            var next = parseInt(b.dataset.hidx, 10);
+            if (next === heroIdx) return;
+            heroIdx = next;
+            renderShowcase(true);
         });
-        document.getElementById("simItems").addEventListener("click", function (e) {
-            var b = e.target.closest("[data-iidx]");
-            if (!b) return;
-            var it = SIM_PRESETS[simActive].items[parseInt(b.dataset.iidx, 10)];
-            it.selected = !it.selected;
-            renderSim();
-        });
-        (function setSimTime() {
-            var now = new Date();
-            var h = now.getHours();
-            var m = String(now.getMinutes()).padStart(2, "0");
-            var suf = h >= 12 ? "p. m." : "a. m.";
-            var h12 = h % 12 || 12;
-            document.getElementById("simWaTime").textContent = h12 + ":" + m + " " + suf + " ✓✓";
-        })();
-        renderSim();
+        renderShowcase(false);
 
         /* ---------------- 2. Catálogo de Muestras por Rubro ---------------- */
         var GROUPS = [
